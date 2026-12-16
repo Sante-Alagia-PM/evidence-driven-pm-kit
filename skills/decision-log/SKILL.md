@@ -31,7 +31,7 @@ Teams remember their wins and forget everything else. The losses, the inconclusi
 
 ## Entry format
 
-Store entries in one Markdown file (e.g. `decision-log.md`) in the repository or project space the team already uses, newest first.
+Store entries in one Markdown file (e.g. `decision-log.md`) in the repository or project space the team already uses, newest first. If you can't write to that file in this session, return the entry ready to paste and say plainly that it was not saved. Don't conclude that a past decision doesn't exist from a search you couldn't complete.
 
 ```markdown
 ### <YYYY-MM-DD> · <Type> · <short title>
