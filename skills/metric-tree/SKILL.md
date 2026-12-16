@@ -1,6 +1,7 @@
 ---
 name: metric-tree
 description: Defines a product metric tree (north star, driver metrics, a fast reading metric for tests and quality guardrails) and diagnoses why a metric moved, including rate-versus-mix decomposition. Use when choosing success metrics, setting guardrails for a test or launch, translating impact into money, or explaining a change in a conversion rate.
+license: MIT. Complete terms in LICENSE.txt
 ---
 
 # Metric Tree
@@ -95,3 +96,7 @@ Value model: avoided cost / revenue per outcome. Inputs: <values, source>. Label
 
 Kohavi, Tang, Xu, *Trustworthy Online Controlled Experiments* (2020) for evaluation criteria and guardrail metrics. Athey et al., "The surrogate index" (NBER 2019) for proxy metrics. Kitagawa, "Components of a difference between two rates" (JASA 1955) for rate/mix decomposition.
 Full list and principle-by-principle mapping: `docs/references.md` in the kit repository.
+
+---
+
+© 2026 Sante Alagia · Released under the MIT License (see LICENSE.txt).

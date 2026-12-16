@@ -1,6 +1,7 @@
 ---
 name: experiment-design
 description: Designs a product experiment that can actually detect a realistic effect, with a power reality check, pre-launch gates, isolation from concurrent tests and a release rule written before launch. Use when planning an A/B test, a feature rollout with a holdout, or a test on a low-traffic product where significance is hard to reach.
+license: MIT. Complete terms in LICENSE.txt
 ---
 
 # Experiment Design
@@ -123,3 +124,7 @@ Audience, randomization unit, allocation, arms, enrollment window, readout date 
 
 Kohavi, Tang, Xu, *Trustworthy Online Controlled Experiments* (2020). Lehr, "Sixteen S-squared over D-squared" (Statistics in Medicine 1992). Deng et al., CUPED (WSDM 2013). Johari et al., "Peeking at A/B tests" (KDD 2017). Fabijan et al., sample ratio mismatch (KDD 2019). Tang et al., overlapping experiment infrastructure (KDD 2010). Gothelf and Seiden, *Lean UX* (2013) for the hypothesis format.
 Full list and principle-by-principle mapping: `docs/references.md` in the kit repository.
+
+---
+
+© 2026 Sante Alagia · Released under the MIT License (see LICENSE.txt).

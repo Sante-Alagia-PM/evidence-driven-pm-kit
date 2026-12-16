@@ -1,6 +1,7 @@
 ---
 name: evidence-plan
 description: Plans what evidence a product decision needs and the cheapest way to get it, choosing among data analysis, customer interviews, usability tests, prototypes, fake doors, surveys, staged rollouts and A/B tests. Maps the riskiest assumptions first and sets success criteria before collecting. Use in discovery, when an idea is still a hunch, when someone asks "how do we validate this?", or before defaulting to an A/B test.
+license: MIT. Complete terms in LICENSE.txt
 ---
 
 # Evidence Plan
@@ -111,3 +112,7 @@ Criteria set after seeing the results bend to fit them.
 
 Cagan, *Inspired* (2nd ed., 2017) for the four product risks. Bland and Osterwalder, *Testing Business Ideas* (2019) for assumption mapping and test types. Torres, *Continuous Discovery Habits* (2021) for the outcome → opportunity → solution structure and story-based interviewing. Nielsen, "Why you only need to test with 5 users" (2000). Savoia, *The Right It* (2019) for pre-set criteria and pretotyping.
 Full list and principle-by-principle mapping: `docs/references.md` in the kit repository.
+
+---
+
+© 2026 Sante Alagia · Released under the MIT License (see LICENSE.txt).

@@ -1,6 +1,7 @@
 ---
 name: opportunity-backlog
 description: Turns ideas, feedback and observations into a prioritized, evidence-weighted product backlog with RICE scoring tied to evidence grades, intake gates, velocity metrics and review cadences. Use when triaging new ideas, re-prioritizing a backlog, planning which tests or features come next, or running a monthly or quarterly program review.
+license: MIT. Complete terms in LICENSE.txt
 ---
 
 # Opportunity Backlog
@@ -103,3 +104,7 @@ Velocity: · Conclusive rate: · Win rate: · Cycle time:
 
 McBride, "RICE: Simple prioritization for product managers", Intercom blog. Confidence mapping adapted from GRADE (Guyatt et al., BMJ 2008).
 Full list and principle-by-principle mapping: `docs/references.md` in the kit repository.
+
+---
+
+© 2026 Sante Alagia · Released under the MIT License (see LICENSE.txt).

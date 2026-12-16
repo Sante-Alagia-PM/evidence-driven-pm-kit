@@ -1,6 +1,7 @@
 ---
 name: red-team-review
 description: Stress-tests a product plan, spec, experiment or recommendation from five lenses (customer, data, engineering, business, risk and compliance), each with concrete failure scenarios and veto conditions, then distills only the decisions the owner must make. Use before a plan goes to stakeholders, when a proposal feels too comfortable, or when asked to "poke holes", "challenge" or "review critically".
+license: MIT. Complete terms in LICENSE.txt
 ---
 
 # Red-Team Review
@@ -78,3 +79,7 @@ A plan that has only been reviewed by people who like it has not been reviewed. 
 
 Klein, "Performing a project premortem", HBR 2007. The lens structure is the kit's own synthesis.
 Full list and principle-by-principle mapping: `docs/references.md` in the kit repository.
+
+---
+
+© 2026 Sante Alagia · Released under the MIT License (see LICENSE.txt).

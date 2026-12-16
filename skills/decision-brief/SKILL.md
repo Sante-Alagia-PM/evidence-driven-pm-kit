@@ -1,6 +1,7 @@
 ---
 name: decision-brief
 description: Turns a product question or proposal into a verdict-first decision brief with evidence-graded claims, options with risks and estimated odds of success, and kill criteria. Use when someone asks "should we build, ship, kill or scale X", needs a recommendation for leadership, or wants to write up the readout of a test or analysis.
+license: MIT. Complete terms in LICENSE.txt
 ---
 
 # Decision Brief
@@ -116,3 +117,7 @@ Before anyone acts: "We will reverse or stop if [metric] falls below [threshold]
 
 Minto, *The Pyramid Principle* (verdict first). Bezos, 2015 Letter to Shareholders (one-way and two-way doors). Klein, "Performing a project premortem", HBR 2007. Evidence grading adapted from GRADE (Guyatt et al., BMJ 2008).
 Full list and principle-by-principle mapping: `docs/references.md` in the kit repository.
+
+---
+
+© 2026 Sante Alagia · Released under the MIT License (see LICENSE.txt).

@@ -1,6 +1,7 @@
 ---
 name: decision-log
 description: Keeps a durable, searchable log of product decisions, outcomes (including losses and inconclusive results), learnings, pitfalls and open questions, so context survives team changes. Use when closing a test or a decision, when someone asks "have we tried this before?", "why did we drop X?" or "what did we decide about Y?", or when a lesson risks being forgotten.
+license: MIT. Complete terms in LICENSE.txt
 ---
 
 # Decision Log
@@ -68,3 +69,7 @@ Write at least: one **Outcome**, one **Decision** (what happens next), and any *
 
 Nygard, "Documenting architecture decisions" (2011), adapted from architecture to product decisions. Kohavi, Tang, Xu (2020) on reporting inconclusive results.
 Full list and principle-by-principle mapping: `docs/references.md` in the kit repository.
+
+---
+
+© 2026 Sante Alagia · Released under the MIT License (see LICENSE.txt).
