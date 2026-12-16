@@ -1,0 +1,118 @@
+---
+name: decision-brief
+description: Turns a product question or proposal into a verdict-first decision brief with evidence-graded claims, options with risks and estimated odds of success, and kill criteria. Use when someone asks "should we build, ship, kill or scale X", needs a recommendation for leadership, or wants to write up the readout of a test or analysis.
+---
+
+# Decision Brief
+
+A decision brief answers one question for one decision owner. It leads with the verdict, shows how strong the evidence behind it is, and says in advance what would change the answer.
+
+## When to use
+
+- "Should we ship / build / kill / roll out X?"
+- Writing a recommendation or readout for a leader or a steering group.
+- Turning the result of an experiment or an analysis into a decision.
+
+Not for: writing a spec (the decision comes first), status updates with no decision in them, or pure brainstorming.
+
+## Conventions (short form)
+
+- Grade every claim that matters: **A** causal, **B** measured but not causal, **C** estimated with stated assumptions, **D** assumed. The conclusion is as strong as its weakest claim. Reviewer agreement never upgrades a grade.
+- No number without a source and period, or an **estimate** label. Rate differences in **pp**.
+- Name who owns each risk, including risks created by your own analytical choices.
+
+## Process
+
+### 1. Frame the decision
+Collect, or ask for if missing:
+- **The decision** in one sentence, phrased as a choice ("Roll out the new onboarding to 100% of trials, or not").
+- **Owner**: the one person who decides.
+- **Deadline** and what happens if no decision is made.
+- **Reversibility**: two-way door (cheap to undo) or one-way door (costly or impossible to undo). One-way doors need stronger evidence and an explicit pre-mortem.
+
+If the request mixes several decisions, split them and handle the one that blocks the others first.
+
+### 2. Inventory and grade the claims
+List every claim the recommendation depends on. For each: statement, grade, source and period. Then check:
+- **Proxy vs outcome.** Is the evidence about the outcome the business cares about, or about an upstream signal (clicks, step entries, sign-ups)? An upstream gain is not a win unless the downstream outcome held.
+- **Rate vs mix.** If a ratio moved, was it because each segment converted better (rate) or because the mix of segments changed (mix)? Use `metric-tree` to decompose before attributing.
+- **Definitions.** Do two numbers you compare come from systems that define the metric differently? If yes, don't compare or join them.
+- **Window.** Is the evidence from a clean, complete window, or from an early peek?
+- **Say vs do.** Is the evidence what people did (grade B or better) or what they said they would do (grade D)?
+
+If the core claim is grade D and the decision is a one-way door, don't write the brief yet: plan the evidence first with `evidence-plan`.
+
+### 3. Build the options
+At least two real options plus **do nothing**. For each:
+- Expected impact as a range, with grade.
+- Cost and effort.
+- Main risk, and who owns it.
+- **Estimated probability of success**, labelled as an estimate, with the reference class it comes from (e.g. "share of onboarding tests in our log that beat control: 3 of 11"). If there is no internal reference class, use a published base rate and cite it, or give a wide range and say that no reference class exists. Never present a gut number as calibrated.
+
+### 4. Recommend
+- The verdict in one sentence.
+- **One defensible number**: the figure you would stand behind if challenged, with grade. Don't open with a list of numbers.
+- Why this option beats the next best one.
+
+### 5. Write the kill criteria
+Before anyone acts: "We will reverse or stop if [metric] falls below [threshold] by [date]." Also state what new evidence would change the recommendation.
+
+### 6. Pre-mortem (mandatory for one-way doors)
+"It is six months from now and this failed. The most likely reasons are…" List three, each with an early warning signal.
+
+### 7. Plan the communication
+- Align with the decision owner or sponsor before sending the brief to a wider group. A broad audience should never be the first to hear a surprising verdict.
+- Keep the brief to one page. Detail goes in an appendix.
+
+## Output template
+
+```markdown
+# Decision: <one sentence>
+**Owner:** <name/role> · **Deadline:** <date> · **Reversibility:** two-way / one-way
+
+## Verdict
+<one sentence>. Key number: <figure> (<grade>, <source, period>).
+
+## Evidence
+| Claim | Grade | Source / period |
+|---|---|---|
+
+## Options
+| Option | Impact (range) | Cost | Main risk (owner) | P(success), estimate |
+|---|---|---|---|---|
+| Do nothing | | | | |
+
+## Why this option
+<2–4 sentences>
+
+## Kill criteria
+- Stop/reverse if <metric> < <threshold> by <date>.
+- We'd change our mind if <evidence>.
+
+## Pre-mortem (one-way doors)
+1. <failure mode> — early signal: <signal>
+
+## Open questions
+- <question> — owner, by when
+```
+
+## Quality checks before sending
+
+- Can the reader find the verdict in five seconds?
+- Is every number sourced or labelled as an estimate?
+- Is the weakest claim the recommendation depends on visible, not buried?
+- Does "do nothing" have a cost written next to it?
+- Are the kill criteria measurable and dated?
+
+## Anti-patterns
+
+- Opening with methodology or background.
+- Ten numbers in the summary instead of one.
+- "Best practice says" used as evidence.
+- Presenting an early read of an experiment as its result.
+- Attributing to the user a methodological risk that comes from the assistant's own choices.
+
+## Sources
+
+Minto, *The Pyramid Principle* (verdict first). Bezos, 2015 Letter to Shareholders (one-way and two-way doors). Klein, "Performing a project premortem", HBR 2007. Evidence grading adapted from GRADE (Guyatt et al., BMJ 2008).
+Full list and principle-by-principle mapping: `docs/references.md` in the kit repository.
