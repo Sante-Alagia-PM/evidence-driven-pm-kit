@@ -28,15 +28,18 @@ Hand-offs: use this skill when `evidence-plan` has shown that a controlled test 
 We believe that <change> for <audience>
 will result in <effect on the reading metric>
 because <mechanism, with the evidence grade behind it>.
-We will know when <reading metric> moves by at least <MDE> without <guardrail> getting worse.
+We will know when <reading metric> moves by at least <smallest effect worth shipping> without <guardrail> getting worse.
 ```
-A hypothesis with a grade-D mechanism is allowed, but say so: the test is then exploratory.
+A hypothesis with a grade-D mechanism is allowed, but say so: the test can still confirm the effect, not the mechanism.
+
+Keep three numbers apart: the **smallest effect worth shipping** (a business threshold: below it, the change doesn't pay for itself), the **detectable effect** (a property of the sample, from the power check) and the **observed effect** (the result). A test is worth running only if the detectable effect is at or below the smallest effect worth shipping.
 
 State the **exact difference between control and treatment**. Inventory the control first (content, steps, components): a hypothesis that "adds" something the control already shows tests nothing.
 
 ### 2. Metrics
 - **Primary (reading) metric**, from the metric tree.
-- **Guardrails**: at least the quality guardrail (reading → north star) with its agreed threshold.
+- **Guardrails**: at least the quality guardrail, the north star or closest downstream outcome **per randomized unit** (e.g. paid accounts per trial started), with its agreed non-inferiority margin.
+- **No treatment-affected denominators in guardrails.** A conditional rate whose denominator the treatment can change (paid among activated users, retention among free users) is a diagnostic, not a guardrail. If the treatment changes who enters the denominator, the rate can fall with no harm, or hold while harm happens.
 - **Diagnostics**: upstream signals that explain *why*, never used to declare a win.
 - **Same definition in every arm.** Compute each metric per randomization unit, with the same numerator, denominator and trigger in all arms. A metric that depends on an element present in only one arm (a click on a new component) cannot compare arms; if you need it, restrict both arms to the same triggered population and say so.
 
@@ -52,12 +55,24 @@ Spreadsheet: `=SQRT(16*B1*(1-B1)/B2)` with baseline in B1 and sample per arm in 
 
 Compare the detectable effect with what is realistic. Typical winning product changes move metrics by a few percent relative; if your test can only detect +15% relative, it will most likely end inconclusive.
 
+The rule assumes a binary metric, independent units, two equal arms and an absolute *d*. For ratios of counts (tickets per user), clustered units or unequal arms, use a proper calculator.
+
+**Guardrails need their own power check.** A guardrail is read as non-inferiority: the interval must stay above a margin *m* (e.g. −2 pp). With a one-sided 2.5% test and 80% power the same rule applies, with *d* = distance between the margin and the true effect you expect:
+
+```
+n per arm ≈ 16 × p × (1 − p) / (m − expected effect)²
+```
+
+Plan with an expected effect of zero unless you have reason to expect harm, and show what happens if the harm is half the margin. Never compute power from the effect you observed after the test: that number says nothing new.
+
+**The release rule is joint.** If shipping needs the primary to win and every guardrail to hold, the chance of passing everything is lower than either power alone (roughly their product if the metrics are independent). A guardrail that can't be powered at this volume must be named before launch, with how it will be handled (see Release rule).
+
 ### 4. If power is insufficient
-Choose, in this order:
-1. **Pool surfaces**: test a pattern across all comparable pages or flows at once, not one page. Sample size is the lever you control most directly.
+Usually cheapest first, but pick by your situation (unique eligible units, delay cost, risk):
+1. **Pool surfaces**: test a pattern across all comparable pages or flows at once, not one page. Sample size is the lever you control most directly. Count unique units: a user who sees three pooled pages is still one user.
 2. **Two arms only.** Every extra arm divides the sample.
 3. **Reduce variance** with pre-experiment data (CUPED-style covariate adjustment) if your platform or analyst supports it. It can cut the required sample substantially when the metric correlates with pre-period behaviour.
-4. **Move the primary metric upstream** to a faster, more frequent signal that is known to predict the outcome, and keep the downstream outcome as a non-inferiority guardrail. Validate the proxy: a leading metric that doesn't predict the outcome is noise.
+4. **Move the primary metric upstream** to a faster, more frequent signal that is known to predict the outcome, and keep the downstream outcome as a non-inferiority guardrail. Validate the proxy: correlation is not enough; the best evidence is past tests where changes that moved the proxy also moved the outcome.
 5. **Bigger swings.** A small tweak needs more sample than a substantive change.
 6. **Longer window**, if seasonality and novelty effects allow it.
 7. **Quasi-experimental read** (before/after with a comparison group, difference-in-differences). The result is grade B, not A; label it.
@@ -82,9 +97,13 @@ Choose, in this order:
 Ship if: primary significantly positive AND every guardrail holds.
 Iterate if: primary positive but not significant, guardrails hold.
 Stop if: any guardrail breached, or primary significantly negative.
+Unclear: primary positive, but a guardrail neither holds nor is breached.
+         The release rule has NOT passed.
 Inconclusive: record it in the decision log as a result, not as a failure.
 ```
-- **A guardrail holds** when the whole confidence interval of its change stays on the safe side of the threshold (a non-inferiority check), not when only the point estimate does. If the point estimate is inside but the interval crosses the threshold, the result is unclear for that guardrail: extend the test, or ship only with an explicit kill criterion on that metric.
+- **A guardrail holds** when the whole confidence interval of its change stays on the safe side of the margin (a non-inferiority check). It is **breached** when the whole interval is past the margin. Anything in between is **unclear**: the point estimate alone decides nothing.
+- **Unclear is not a win.** Rolling out anyway is a separate **risk-acceptance decision**, taken in a `decision-brief`: a named owner, an exposure cap (staged rollout), a kill criterion on the unclear metric and a rollback plan. If you already know a guardrail can't be powered, write this path into the release rule before launch and get the owner's agreement then.
+- **Don't extend the test after seeing the results** to rescue an unclear guardrail. A longer run is valid only if it was planned before launch as part of a sequential or adaptive design.
 - For tests whose primary metric is upstream: ship only if the reading metric and the downstream outcome did not get worse.
 
 ### 8. During the test
@@ -103,7 +122,8 @@ Inconclusive: record it in the decision log as a result, not as a failure.
 | Role | Metric | Baseline (source, period) | Threshold |
 |---|---|---|---|
 ## Power check
-p = , n/arm = , detectable d = pp (relative %). Realistic effect: (grade). Verdict: powered / underpowered → mitigation:
+Primary: p = , n/arm = , detectable d = pp (relative %). Smallest effect worth shipping: pp. Realistic effect: (grade). Verdict: powered / underpowered → mitigation:
+Guardrails: margin, n/arm needed at zero true effect, powered yes / no → if no, how it is handled (risk acceptance agreed by <owner>, before launch).
 ## Design
 Audience, randomization unit, allocation, arms, enrollment window, readout date (enrollment + longest metric window; confirm with calculator), concurrent tests and interactions.
 ## Gates

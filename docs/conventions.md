@@ -6,18 +6,20 @@ Every skill in the kit applies these rules. They are repeated in short form insi
 
 | Grade | Meaning | Typical source |
 |---|---|---|
-| **A: Causal** | A controlled comparison with enough sample to detect the effect, read out after a clean window | Randomized experiment; well-run holdout |
+| **A: Causal** | A controlled comparison, read out after a clean window, for the effect on the metric it measured | Randomized experiment; well-run holdout |
 | **B: Measured** | Observed in data with a named source and period, but not causal | Dashboard, cohort query, before/after with a comparison group |
 | **C: Estimated** | Derived by a model, benchmark or calculation whose assumptions are stated | Sizing model, reference-class estimate, back-of-envelope |
 | **D: Assumed** | Belief without data | Opinion, anecdote, "best practice", a competitor doing it |
 
 Rules:
 
-1. A conclusion is only as strong as its weakest supporting claim.
+1. A conclusion is only as strong as its weakest decision-critical claim.
 2. "Best practice" is grade D until it is tested in your context.
 3. Agreement among reviewers, human or AI, does not upgrade a grade. Several instances of the same model agreeing is one opinion.
 4. A grade-B finding from a single short window is reported with its window, not as a trend.
 5. What people say they will do (interviews, surveys about intent) is grade D. What they did, observed in data, sessions or interviews about specific past events, is grade B.
+6. The grade says how the evidence was produced, not how precise it is. A randomized result whose interval includes zero is grade A **and inconclusive**: report the interval next to the grade.
+7. A test result is grade A for the effect it measured, not for the explanation of why. A mechanism ("users had lower intent") stays C or D until tested.
 
 ## Numbers
 

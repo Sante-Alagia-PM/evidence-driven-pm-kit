@@ -35,7 +35,7 @@ RICE = Reach × Impact × Confidence / Effort
 ```
 - **Reach**: users or events affected per period, with source.
 - **Impact**: 3 massive, 2 high, 1 medium, 0.5 low, 0.25 minimal.
-- **Confidence**: derived from the evidence grade of the core claim, not from enthusiasm:
+- **Confidence**: derived from the evidence grade of the core claim (that **this solution** moves the outcome, not just that the problem exists), not from enthusiasm. The weights are a prioritization heuristic, not calibrated probabilities:
 
 | Grade of core claim | Confidence |
 |---|---|
@@ -48,7 +48,7 @@ RICE = Reach × Impact × Confidence / Effort
 
 Spreadsheet: `=B2*C2*D2/E2`.
 
-**Keep scores comparable.** Within one backlog, use the **same Reach unit and period** for every item (e.g. users affected per month) and score **Impact against the same outcome** (normally the north star). An item scored on retention next to one scored on conversion produces rankings that mean nothing.
+**Keep scores comparable.** Within one backlog, use the **same Reach unit and period** for every item (e.g. users affected per month) and score **Impact against the same outcome** (normally the north star). An item scored on retention next to one scored on conversion produces rankings that mean nothing. Don't mix a stock (all users with a feature switched on) with a flow (new users a month): convert both to the users who would be exposed to the change in the same period.
 
 ## Item status
 

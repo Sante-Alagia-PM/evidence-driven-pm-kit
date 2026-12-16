@@ -55,6 +55,11 @@ Every principle in the kit comes from published work or from widely shared pract
 | Decision criteria fixed before launch | experiment-design | [KTX] |
 | Randomization unit and analysis on the same unit | experiment-design | [KTX] |
 | Guardrails judged on the confidence interval (non-inferiority) | experiment-design | [KTX]; standard non-inferiority testing |
+| Guardrail power from the margin; joint release rule; no post-hoc power | experiment-design | Standard non-inferiority sample-size formula; [Lehr] adapted to the margin |
+| Guardrails per randomized unit; conditional rates with treatment-affected denominators are diagnostics | metric-tree, experiment-design | [KTX] (metrics and the randomization unit; selection after assignment) |
+| "Unclear" guardrail → separate risk-acceptance decision; no unplanned extension | experiment-design, decision-brief | [KTX], [Peeking]; risk-acceptance wording is the kit's own |
+| Probability of success only from a same-event reference class, else "not estimable" + break-even | decision-brief | Kit's own synthesis |
+| Evidence grade separate from precision; effect vs mechanism | conventions | Adapted from [GRADE]; the split is the kit's own |
 | Delayed metrics reported by start cohort; readout after the longest metric window | metric-tree, experiment-design | [KTX] |
 | RICE scoring | opportunity-backlog | [RICE] |
 | Confidence derived from evidence grade | opportunity-backlog | Kit's own adaptation of [RICE] with [GRADE] |

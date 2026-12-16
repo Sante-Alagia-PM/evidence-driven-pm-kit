@@ -6,7 +6,7 @@ DemoCo has about 6,000 paying accounts. An old **receipt-scanning module** is us
 
 The question from the CTO: *"Can we retire receipt scanning?"*
 
-This is a one-way-ish door (bringing a removed feature back is costly and visible), and 240 accounts are far too few for any controlled test. So the work is in `evidence-plan`, not `experiment-design`.
+This is a one-way-ish door (bringing a removed feature back is costly and visible), and 240 accounts are too few for a randomized test to detect the churn difference that matters. So the work is in `evidence-plan`, not `experiment-design`.
 
 ---
 
@@ -35,7 +35,7 @@ Test first: 1 and 2 (high importance, grade D).
 | 1b | **8 interviews** with heavy users about how they handle receipts today | Most describe a workaround or the integration | Most describe the module as the reason they stay | Proceed / keep the module |
 | 2 | **Usability test** of the migration flow, 5 users | At least 4 of 5 migrate unaided | 2 or more fail | Proceed / fix the flow and retest |
 
-Why not an A/B test: 240 accounts split in two can't detect any realistic churn difference, and removing a feature from a random half of customers is hard to justify to them. A staged sunset with a matched comparison group (grade B) is the honest alternative.
+Why not an A/B test: with 120 accounts per arm and about 5% baseline churn, the detectable difference is about 8 pp (`SQRT(16*0.05*0.95/120)`, estimate). That would catch a disaster, not the 5 pp loss we care about, and removing a feature from a random half of customers is hard to justify to them. A staged sunset with a matched comparison group (grade B) is the honest alternative, with the same limit on what it can detect.
 
 ## 4. Results
 
@@ -49,11 +49,11 @@ Why not an A/B test: 240 accounts split in two can't detect any realistic churn 
 
 **Verdict.** Retire the module through a staged sunset. Key number: **61%** of affected accounts already use the replacement (grade B).
 
-**Pessimistic case** (grade C): if a quarter of affected accounts left, matching the 2 in 8 who said they might, that's 60 accounts × €39/month = **€2,340/month** of revenue at risk, against about €12k/month of engineering time freed. The decision holds even in that case. The stated "would leave" is grade D, so the real figure is likely lower.
+**Pessimistic case** (grade C): if a quarter of affected accounts left, matching the 2 in 8 who said they might, that's 60 accounts × €39/month = **€2,340/month** of revenue at risk. On the other side, about €12k/month of engineering capacity is released (estimate). That is capacity, not savings: it pays off only if the 1.5 engineers move to work of comparable value, minus migration support for about 240 accounts (cost not yet estimated). The decision still holds with a wide margin. The stated "would leave" is grade D: the real figure may be lower or higher.
 
 **Options.** Staged sunset (recommended) · Keep the module and freeze it (saves about half the effort, estimate) · Do nothing (keeps paying 1.5 engineers).
 
-**Kill criteria.** Announce 90 days ahead, offer guided migration. Compare 90-day churn of affected accounts with a matched group of similar non-affected accounts. **Pause and restore** if the affected group's churn exceeds the matched group's by more than 5 pp.
+**Kill criteria.** Announce 90 days ahead, offer guided migration. Compare 90-day churn of affected accounts with a matched group of similar non-affected accounts. **Pause and restore** if the affected group's churn exceeds the matched group's by more than 5 pp. With 240 affected and 240 matched accounts, 5 pp sits at the edge of what the comparison can detect (about 5.6 pp, `SQRT(16*0.05*0.95/240)`, estimate), so the 20 largest affected accounts are also followed one by one, and any of them leaving because of the module triggers a review.
 
 **Pre-mortem.** Most likely failure: a few large accounts depend on the module for an audit process the interviews didn't reach. Early signal: support tickets tagged "receipts" from accounts above the top revenue decile. Mitigation: personal outreach to the 20 largest affected accounts before the announcement.
 
@@ -66,8 +66,8 @@ Why not an A/B test: 240 accounts split in two can't detect any realistic churn 
 - Kill criteria: affected churn > matched churn + 5 pp over 90 days
 - Owner: CTO · Status: active
 
-### 2026-12-01 · Learning · Stated intent overstated dependence on the module
-- Content: 2 of 8 interviewees said they'd leave; usage data showed most already used the replacement
-- Evidence: B vs D — keep the say/do gap in mind for future sunsets
-- Tags: discovery, interviews, sunset
+### 2026-12-01 · Open question · Does stated intent overstate dependence on the module?
+- Content: 2 of 8 interviewees said they'd leave, while 61% of module users already use the replacement. Answer at the 90-day review: actual churn of affected vs matched accounts, and how many moved to the integration
+- Evidence: B (usage) vs D (stated intent); actual churn not yet observed
+- Owner: CTO, at the 90-day review · Tags: discovery, interviews, sunset
 ```

@@ -1,6 +1,6 @@
 ---
 name: decision-brief
-description: Turns a product question or proposal into a verdict-first decision brief with evidence-graded claims, options with risks and estimated odds of success, and kill criteria. Use when someone asks "should we build, ship, kill or scale X", needs a recommendation for leadership, or wants to write up the readout of a test or analysis.
+description: Turns a product question or proposal into a verdict-first decision brief with evidence-graded claims, options with risks and odds of success where they can be estimated, and kill criteria. Use when someone asks "should we build, ship, kill or scale X", needs a recommendation for leadership, or wants to write up the readout of a test or analysis.
 license: MIT. Complete terms in LICENSE.txt
 ---
 
@@ -40,6 +40,8 @@ List every claim the recommendation depends on. For each: statement, grade, sour
 - **Definitions.** Do two numbers you compare come from systems that define the metric differently? If yes, don't compare or join them.
 - **Window.** Is the evidence from a clean, complete window, or from an early peek?
 - **Say vs do.** Is the evidence what people did (grade B or better) or what they said they would do (grade D)?
+- **Test readouts.** Did every guardrail hold, or is one unclear (its interval crosses the margin)? If one is unclear or wasn't powered, a rollout is a risk-acceptance decision, not a validated win: the brief says so and names who accepts the risk.
+- **Mechanism vs effect.** A test proves the effect on the metrics it measured. Explanations of why (e.g. "lower-intent users") are hypotheses unless tested; grade them D or C.
 
 If the core claim is grade D and the decision is a one-way door, don't write the brief yet: plan the evidence first with `evidence-plan`.
 
@@ -48,7 +50,7 @@ At least two real options plus **do nothing**. For each:
 - Expected impact as a range, with grade.
 - Cost and effort.
 - Main risk, and who owns it.
-- **Estimated probability of success**, labelled as an estimate, with the reference class it comes from (e.g. "share of onboarding tests in our log that beat control: 3 of 11"). If there is no internal reference class, use a published base rate and cite it, or give a wide range and say that no reference class exists. Never present a gut number as calibrated.
+- **Probability of success, only where it can be estimated.** First define success for this option (e.g. "paid conversion doesn't fall below the kill threshold in the first three cohorts"). Then give a probability only from a reference class that measures **the same kind of event** (e.g. "share of onboarding tests in our log that beat control: 3 of 11" estimates whether a new onboarding test will win, not whether a winner's revenue effect will hold) or from a published base rate you cite. Otherwise write **not estimable** and give scenarios or a break-even instead ("worth it if a lost free user is worth less than €18"). A range without a basis is still a guess. Never present a gut number as calibrated.
 
 ### 4. Recommend
 - The verdict in one sentence.
@@ -79,7 +81,7 @@ Before anyone acts: "We will reverse or stop if [metric] falls below [threshold]
 |---|---|---|
 
 ## Options
-| Option | Impact (range) | Cost | Main risk (owner) | P(success), estimate |
+| Option | Impact (range) | Cost | Main risk (owner) | P(success): estimate with reference class, or "not estimable" + break-even |
 |---|---|---|---|---|
 | Do nothing | | | | |
 
