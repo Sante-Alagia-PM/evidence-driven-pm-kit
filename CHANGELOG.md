@@ -1,0 +1,39 @@
+# Changelog
+
+## Unreleased: fixes from the first external review (December 2026)
+
+An external review of the beta found method errors in the skills and the worked examples. Each finding was checked against the files before changing anything. IDs refer to the review.
+
+### Accepted and fixed
+
+- **B01 Release rule.** `experiment-design` allowed shipping, or extending the test, when a guardrail's interval crossed its threshold, which contradicted "ship only if every guardrail holds". Added an explicit **Unclear** outcome: the rule has not passed, and rolling out anyway is a separate risk-acceptance decision with an owner, a staged rollout and a kill criterion. Unplanned extensions after seeing results are no longer allowed. DemoCo now reports the support-ticket guardrail, which was missing.
+- **B02 Guardrail power.** Added a non-inferiority power check (same rule of thumb with *d* = margin − expected effect), a note that the release rule is joint, and a warning against post-hoc power. DemoCo and Fronda show the guardrail power table. Not accepted: the review's 54% power figure for Fronda, which was computed from the observed effect (post-hoc power). At planning, with no expected harm, power is about 99%.
+- **B03 Treatment-affected denominators.** Guardrails are now the outcome per randomized unit (paid accounts per trial, active users per new user). Conditional rates such as activated → paid and free-user retention became diagnostics in `metric-tree`, `experiment-design` and both examples.
+- **B04 Probability of success.** `decision-brief` now requires a definition of success and a reference class that measures the same kind of event. Otherwise it writes "not estimable" and gives a break-even or scenarios. The 75% and 70% figures in the examples are gone.
+- **B05 Causal overreach.** Rate/mix decomposition is described as descriptive in `metric-tree`. Mechanisms ("lower-intent trials") are graded separately from effects. The DemoCo sunset "learning" became an open question, because actual churn had not been observed yet.
+- **B06 RICE units in Fronda.** Reach is now new users exposed per month for every item, and Confidence follows the grade of the solution claim. Metered diagnosis now ranks first. The example says openly that an earlier version claimed this fix without applying it.
+- **Not in the review: DemoCo revenue projection.** The €127k business case went through activated → paid and assumed new activators convert like existing ones (the B03 error). It is replaced by the direct effect on paid conversion: about €96k, range −€169k to +€361k, with the verdict changed to "revenue effect not proven".
+
+### Smaller changes
+
+- I01: smallest effect worth shipping is kept separate from the detectable and the observed effect.
+- I02: evidence grade is separate from precision (conventions, rule 6); a test is grade A for the effect, not for the explanation (rule 7).
+- I03: RICE confidence weights are labelled as a heuristic and refer to the solution claim.
+- I04: avoided cost is "acquisition-equivalent value" until spend is actually cut.
+- I05: power mitigations are ordered by typical cost, not as a fixed sequence; pooled surfaces count unique users.
+- I09: analytics and CRM can be reconciled at record level with a documented join.
+- I10: the sunset example separates released engineering capacity from savings.
+- I11: `decision-log` says plainly when an entry could not be saved.
+- I14: a proxy needs more than correlation with the outcome.
+- Fronda decision-log chronology fixed: the January pitfall is now graded D (anticipated), and the March learning carries the measured result.
+
+### Not accepted
+
+- "Interviews prove price or demand": already covered in `evidence-plan`.
+- "Activation and paid percentages don't reconcile" in DemoCo: they do, with 3% conversion for non-activated trials in both arms.
+- Helper scripts (`power_check.py` and others): out of scope for a skill kit.
+
+### Deferred to before the public launch
+
+- I06 (SRM threshold and reporting, clustered inference), I07, I08, I12, I13 and the minor schema items.
+- A benchmark comparing Claude without the kit, Claude with a structured prompt and Claude with the kit, on the same fixtures.
