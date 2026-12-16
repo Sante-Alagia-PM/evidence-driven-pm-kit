@@ -2,6 +2,12 @@
 
 Thanks for testing the Evidence-Driven PM Kit. It takes about 30 minutes. What helps most is trying it on a **real decision of yours** (anonymize it if you need to) rather than on the demo.
 
+## Private beta: please read first
+
+- **Don't share the repository or its files** until the public launch in January 2027. The kit is MIT-licensed, so this is a request, not a legal restriction, but it keeps the beta controlled.
+- **Everything you write here will become public at launch.** Issues and comments stay with the repository when it opens, so anonymize company names, people and numbers before posting.
+- **Prefer privacy?** Send your feedback to me directly (email or LinkedIn message) instead of opening an issue.
+
 ## Setup (5 minutes)
 
 - **Claude Code:** copy the folders under `skills/` into `~/.claude/skills/`.
@@ -30,4 +36,4 @@ Open an issue with the **Beta feedback** template, or answer these in any channe
 4. One thing that was wrong, missing or annoying.
 5. Would you use it again next week? (yes / maybe / no, and why)
 
-Please don't paste confidential data from your employer into issues.
+Please don't paste confidential data from your employer or clients into issues: they become public at launch.
