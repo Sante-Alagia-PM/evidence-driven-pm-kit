@@ -1,0 +1,51 @@
+name: Beta feedback
+description: Tell us how the kit worked on a real task
+labels: ["feedback"]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Which skill did you try?
+      multiple: true
+      options:
+        - evidence-plan
+        - decision-brief
+        - metric-tree
+        - experiment-design
+        - opportunity-backlog
+        - decision-log
+        - red-team-review
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Kind of product and task
+      placeholder: "e.g. B2B SaaS, deciding whether to change the trial length"
+  - type: dropdown
+    id: trigger
+    attributes:
+      label: Did the skill trigger when expected?
+      options:
+        - "Yes"
+        - "Triggered when I didn't want it"
+        - "Didn't trigger, I had to ask by name"
+  - type: textarea
+    id: right
+    attributes:
+      label: One thing it got right that a generic answer would have missed
+  - type: textarea
+    id: wrong
+    attributes:
+      label: One thing that was wrong, missing or annoying
+  - type: dropdown
+    id: reuse
+    attributes:
+      label: Would you use it again next week?
+      options:
+        - "Yes"
+        - "Maybe"
+        - "No"
+  - type: markdown
+    attributes:
+      value: "Please don't paste confidential data from your employer or clients."
