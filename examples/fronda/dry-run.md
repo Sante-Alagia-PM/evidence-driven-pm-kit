@@ -25,7 +25,8 @@ This example runs all seven skills in sequence on a consumer subscription busine
 | Driver | Trial start | New users who start a trial within 14 days | 6.0% |
 | Driver | Trial → paid | Trials that convert at day 7 | 45% |
 | Reading metric | Paid conversion (14 days) | As north star; fast enough at this volume | 2.7% |
-| Guardrail: engagement | D30 retention of free users | Free users active on day 30, by cohort | 28% |
+| Guardrail: engagement | D30 active users per new user | New users (free or paying) active on day 30, by cohort | 29% |
+| Diagnostic | D30 retention of free users | Free users active on day 30, by cohort | 28% |
 | Guardrail: experience | App store rating, 30-day rolling | Average of new ratings | 4.6 |
 
 Value model: revenue per outcome, €30 first-year revenue per paying user (grade C, proxy, not cash).
@@ -37,7 +38,7 @@ Value model: revenue per outcome, €30 first-year revenue per paying user (grad
 | iOS | 40% → 50% | 8.0% → 8.4% |
 | Android | 60% → 50% | 3.3% → 3.6% |
 
-Rate effect **+0.34 pp**, mix effect **+0.47 pp**, interaction **+0.01 pp**, total **+0.82 pp** (grade B). More than half the gain came from a shift toward iOS (a seasonal iOS campaign), not from the headline. The headline may still have helped (+0.34 pp rate effect), but not by the amount claimed.
+Rate effect **+0.34 pp**, mix effect **+0.47 pp**, interaction **+0.01 pp**, total **+0.82 pp** (grade B). More than half the gain is mix: the share of iOS users grew, during a seasonal iOS campaign. The rate effect (+0.34 pp) is the most the headline could have contributed; the decomposition can't say whether it did.
 
 **Kit check.** Rate/mix worked first time. **Gap:** the skill didn't say how to handle delayed metrics in time series: a "14-day paid conversion" for last week's users isn't complete yet. → Fix 1.
 
@@ -45,19 +46,21 @@ Rate effect **+0.34 pp**, mix effect **+0.47 pp**, interaction **+0.01 pp**, tot
 
 ## Step 2. `opportunity-backlog`
 
-Five ideas, all scored against the north star (paid conversion), with Reach in users affected per month:
+Five ideas, all scored against the north star (paid conversion). Reach is **new users exposed per month**, the same flow for every item; Confidence follows the grade of the core claim (this solution raises paid conversion).
 
 | Item | Signal (grade) | R | I | C | E | RICE |
 |---|---|---|---|---|---|---|
-| Smart seasonal watering reminders | Users with reminders on retain and convert better (B, correlational) | 60,000 | 0.5 | 80% | 2 | **12,000** |
-| Metered diagnosis (1 free, then Premium) | CEO request; diagnosis is the most-used feature (B for usage, D for willingness to pay) | 21,000 | 2 | 50% | 3 | **7,000** |
-| In-app community | Feature requests in reviews (B, small sample) | 21,000 | 1 | 20% | 6 | 700 |
-| Annual-plan discount at day 7 | Competitor does it (D) | 600 trials | 1 | 50% | 1 | 300 |
+| Metered diagnosis (1 free, then Premium) | CEO request; diagnosis is the most-used feature (B for usage, D for willingness to pay) | 21,000 | 2 | 20% | 3 | **2,800** |
+| In-app community | Feature requests in reviews (B, small sample; D that it converts) | 21,000 | 1 | 20% | 6 | 700 |
+| Smart seasonal watering reminders | Users with reminders on retain and convert better (B, correlational; D that the new reminders cause it) | 8,400 | 0.5 | 20% | 2 | 420 |
 | AR plant placement | Team idea (D) | 21,000 | 0.5 | 20% | 8 | 263 |
+| Annual-plan discount at day 7 | Competitor does it (D) | 1,260 | 1 | 20% | 1 | 252 |
 
-Decisions: **reminders → Now**, and no test is needed (cheap, reversible: ship with monitoring and kill criteria). **Metered diagnosis → Now**, through `evidence-plan`, because it's the CEO's question and carries the most uncertainty. The other three are parked, each with an unpark condition.
+Reach for reminders: new users who switch reminders on in their first 14 days, about 40% of 21,000 (estimate). Annual discount: new users who start a trial, 6.0% of 21,000.
 
-**Kit check.** The backlog pushed back on the CEO's priority with numbers, which is the point. **Gap:** the first scoring pass mixed Reach units (active users vs new users) and Impact on different metrics (retention vs conversion), which inflated reminders to 24,000. The skill didn't require one unit and one target metric across the backlog. → Fix 2.
+Decisions: **metered diagnosis → Now**, through `evidence-plan`, because it ranks first and carries the most uncertainty (its confidence is grade D). **Reminders → ship anyway**, not because of the score: they're cheap and reversible, so they go out with monitoring and kill criteria instead of a test. The other three are parked, each with an unpark condition.
+
+**Kit check.** **Gap:** the first scoring pass mixed Reach units (60,000 users with reminders already on, a stock, against 21,000 new users a month, a flow, and 600 trials) and scored reminders on retention instead of conversion. That put reminders first at 12,000 and the CEO's idea second. With one unit and one target metric the order flips. The skill didn't require it. → Fix 2. A later external review found that an earlier version of this example still mixed the units after claiming the fix; the table above is the corrected one.
 
 ---
 
@@ -97,9 +100,17 @@ Results before the test: legal check passed, provided existing users keep free d
 | Trial start, 1 month | 6.0% | 10,500 | 0.93 pp (15% relative) |
 | Trial start, 2 months | 6.0% | 21,000 | 0.66 pp (11% relative) |
 | Paid conversion, 2 months | 2.7% | 21,000 | 0.45 pp (17% relative) |
-| D30 retention, 2 months | 28% | 21,000 | 1.24 pp |
 
-Primary metric: **paid conversion**, not trial start (see the red-team veto). Guardrail: D30 retention, threshold **−2 pp**, detectable at this sample. No internal reference class exists for the expected effect; the team's estimate is +0.4 to +0.8 pp (grade C).
+Primary metric: **paid conversion**, not trial start (see the red-team veto). Smallest effect worth shipping: +0.5 pp (below it, the revenue doesn't cover the retention risk; CFO estimate). The detectable 0.45 pp is just below it, so the test can see the effect that matters. No internal reference class exists for the expected effect; the team's estimate is +0.4 to +0.8 pp (grade C).
+
+**Guardrail power.** D30 active users per new user, non-inferiority margin **−2 pp**:
+
+| Assumed true effect | n per arm needed | Power at 21,000 per arm |
+|---|---|---|
+| 0 (no harm) | about 8,200 (`16 × 0.29 × 0.71 / 0.02²`) | about 99% |
+| −1 pp (half the margin) | about 33,000 | about 62% |
+
+Powered if metering does no harm; weak if it does real but sub-margin harm. Accepted by the CFO before launch. Free-user retention is a diagnostic only: users who convert leave the "free" denominator, so it falls when metering works.
 
 **Design.** Two arms, 50/50, new users only. Randomized **per user account** at onboarding completion, so the meter holds across devices. Enrollment 8 weeks; paid conversion needs 14 more days and D30 retention 30 more days, so **readout at week 13**, not week 8.
 
@@ -129,50 +140,56 @@ Decisions for the owner: (1) paid conversion as primary, which lengthens the rea
 
 | Metric | Control | Metered | Difference |
 |---|---|---|---|
-| Trial start | 6.0% | 7.9% | +1.9 pp |
-| Trial → paid | 45% | 41% | −4 pp |
-| **Paid conversion** | 2.70% | 3.24% | **+0.54 pp** (95% CI +0.21 to +0.86; p ≈ 0.001) |
-| D30 retention (free) | 28.0% | 26.9% | −1.1 pp (95% CI −1.95 to −0.25) |
+| **Paid conversion** | 2.70% | 3.24% | **+0.54 pp** (95% CI +0.22 to +0.86; p ≈ 0.001) |
+| D30 active users per new user (guardrail) | 29.0% | 28.1% | −0.9 pp (95% CI −1.76 to −0.04): holds, margin −2 pp |
 | Store rating | 4.6 | 4.6 | flat |
+| Trial start (diagnostic) | 6.0% | 7.9% | +1.9 pp |
+| Trial → paid (diagnostic, conditional on trial start) | 45% | 41% | −4 pp |
+| D30 retention of free users (diagnostic, conditional on staying free) | 28.0% | 26.9% | −1.1 pp |
 
 **Verdict.** Ship metered diagnosis to new users, with a retention kill criterion. Key number: paid conversion **+0.54 pp** (grade A, `FR-PAY-02`, 21,000 users per arm).
 
 | Claim | Grade | Source |
 |---|---|---|
-| Metering raises paid conversion by about 0.5 pp | A | FR-PAY-02 |
-| Trials are lower intent (trial → paid −4 pp), but net paid rises | A | FR-PAY-02 |
-| Retention falls about 1 pp; the interval's lower end (−1.95) sits just inside the −2 pp threshold | A | FR-PAY-02 |
-| About 113 extra paying users a month, about €3.4k first-year revenue per monthly cohort | C, proxy: 21,000 × 0.54 pp × €30 | Calculation |
-| Value of the 231 fewer retained free users a month | Unknown | Open question |
+| Metering raises paid conversion by about 0.5 pp (CI +0.2 to +0.9) | A | FR-PAY-02 |
+| D30 active users fall about 0.9 pp; the whole interval stays inside the −2 pp margin | A, holds | FR-PAY-02 |
+| Trial → paid fell 4 pp. Possible reason: metering brings in lower-intent trials | A for the rate change; D for the reason (the rate is conditional on starting a trial, which metering changed) | FR-PAY-02 |
+| About 113 extra paying users a month (range 45–182), about €3.4k first-year revenue per monthly cohort (range €1.4k–€5.4k) | C, proxy: 21,000 × 0.54 pp (CI) × €30 | Calculation |
+| About 190 fewer users active on day 30 per monthly cohort | A for the count (21,000 × 0.9 pp); value per user unknown | FR-PAY-02 |
 
-**Options.** Ship to new users (P(success) about 70%, estimate: no internal reference class; the conversion effect is grade A, the long-term retention cost isn't known). Ship with two free diagnoses (untested, lower retention risk). Do nothing.
+**Options.** Ship to new users (P(success): not estimable, no reference class. Break-even: worth it if a day-30 active user who doesn't pay is worth less than about **€18** in first-year value, €3,402 / 189; proxy, grade C). Ship with two free diagnoses (untested, lower retention risk). Do nothing.
 
-**Kill criteria.** Reverse if D30 retention of free users falls more than 2 pp below the pre-launch cohort for two consecutive months, or the store rating drops under 4.4.
+**Kill criteria.** Reverse if D30 active users per new user falls more than 2 pp below the pre-launch cohort for two consecutive months, or the store rating drops under 4.4.
 
-**Kit check.** **Gap 1:** the release rule compared the guardrail's point estimate (−1.1 pp) to the threshold, but the interval nearly crosses it. The skill should judge guardrails on the interval. → Fix 6. **Gap 2:** with no reference class, the skill had no fallback for estimating P(success). → Fix 7.
+**Kit check.** **Gap 1:** the release rule compared the guardrail's point estimate to the threshold, not its interval. → Fix 6. **Gap 2:** with no reference class, the skill had no fallback for P(success); the first fix ("give a wide range") was still a guess. → Fix 7. **Gap 3** (found by external review, not by the dry run): the first version used D30 retention of free users as the guardrail. Its denominator changes with the treatment, so it falls when metering works. → Fix 8.
 
 ---
 
 ## Step 7. `decision-log`
 
 ```markdown
+### 2027-01-12 · Pitfall · Trial start as primary could declare a false win
+- Content: urgency-driven trials may convert worse; read paywall tests on paid conversion per new user
+- Evidence: D (found in red-team review before launch, not observed)
+- Tags: metric choice, paywall
+
 ### 2027-03-29 · Outcome · FR-PAY-02 metered diagnosis raised paid conversion
-- Content: paid +0.54 pp (2.70% → 3.24%); trial start +1.9 pp but trial → paid −4 pp; D30 retention −1.1 pp
+- Content: paid +0.54 pp (2.70% → 3.24%, CI +0.22 to +0.86); D30 active users −0.9 pp, CI inside the −2 pp margin; diagnostics: trial start +1.9 pp, trial → paid −4 pp, free-user retention −1.1 pp
 - Evidence: A — FR-PAY-02, 21,000 users per arm, week-13 readout
 - Tags: paywall, diagnosis, monetization · Status: active
 
-### 2027-03-29 · Decision · Ship metered diagnosis to new users
-- Content: "two free diagnoses" rejected for now (untested); existing users grandfathered 90 days
-- Kill criteria: retention −2 pp for 2 cohorts, or rating < 4.4
-- Owner: Head of Growth · Status: active
-
-### 2027-01-12 · Pitfall · Trial start would have declared a false win
-- Content: urgency-driven trials convert worse; always read paywall tests on paid conversion
-- Evidence: A (FR-PAY-02 showed trial → paid −4 pp)
+### 2027-03-29 · Learning · Trial start overstated the gain
+- Content: trial start +1.9 pp vs paid +0.54 pp, because trial → paid fell 4 pp. Confirms the January pitfall. Why trials converted worse is untested
+- Evidence: A for the rates, D for the reason — FR-PAY-02
 - Tags: metric choice, paywall
 
-### 2027-03-29 · Open question · What is a retained free user worth?
-- Content: 231 fewer retained free users a month; their later conversion and referral value is unmeasured
+### 2027-03-29 · Decision · Ship metered diagnosis to new users
+- Content: "two free diagnoses" rejected for now (untested); existing users grandfathered 90 days
+- Kill criteria: D30 active users per new user −2 pp for 2 cohorts, or rating < 4.4
+- Owner: Head of Growth · Status: approved
+
+### 2027-03-29 · Open question · What is a day-30 active user who doesn't pay worth?
+- Content: about 190 fewer per monthly cohort; break-even about €18 each. Their later conversion and referral value is unmeasured
 - Owner: data lead
 ```
 
@@ -190,4 +207,5 @@ Decisions for the owner: (1) paid conversion as primary, which lengthens the rea
 | 4 | experiment-design | Randomization unit never chosen | New design step: choose the unit and analyse on the same unit |
 | 5 | experiment-design | No wait for delayed outcomes after enrollment | Readout date = end of enrollment + longest metric window |
 | 6 | experiment-design | Guardrails judged on point estimates | Guardrail holds only if the confidence interval stays inside the threshold |
-| 7 | decision-brief | No fallback when there is no reference class | Use a public base rate or give a wide range, and say so |
+| 7 | decision-brief | No fallback when there is no reference class | Use a public base rate from the same kind of event, or write "not estimable" and give a break-even or scenarios |
+| 8 | metric-tree, experiment-design | Guardrail on a rate whose denominator the treatment changes | Guardrails per randomized unit; conditional rates are diagnostics |
