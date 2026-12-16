@@ -1,0 +1,29 @@
+name: Bug
+description: A skill gave a wrong formula, broke a convention or triggered wrongly
+labels: ["bug"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: What you asked (anonymized)
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: textarea
+    id: actual
+    attributes:
+      label: What you got
+  - type: input
+    id: env
+    attributes:
+      label: Where you ran it
+      placeholder: "Claude Code / Claude app / other"
