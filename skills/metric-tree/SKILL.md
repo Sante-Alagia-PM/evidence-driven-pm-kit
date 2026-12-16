@@ -26,25 +26,26 @@ A metric tree says what "better" means before anyone ships anything, and stops a
 | **North star** | The outcome that represents delivered value and drives the business | Slow, often delayed by weeks | Trials that become paying accounts |
 | **Drivers** | The few behaviours that cause the north star | Medium | Activation (first meaningful action), team invites |
 | **Reading metric** | What a test is read on, because the north star is too slow or too rare to reach significance | Fast | Activation within 7 days |
-| **Guardrails** | What must not get worse | Varies | Activated-to-paid rate, support tickets, refund rate, load time |
+| **Guardrails** | What must not get worse | Varies | Paid accounts per trial started, support tickets per trial, refund rate, load time |
 
 ### Rules
 
-1. **The reading metric is never the goal.** It is chosen because it is fast and correlated with the north star. If a change moves the reading metric but breaks the correlation, it is not a win.
-2. **Every reading metric gets a quality guardrail**: the conversion from the reading metric to the north star (e.g. activated → paid). Agree the threshold with the person who owns the downstream outcome **before** the test or launch, in writing.
+1. **The reading metric is never the goal.** It is chosen because it is fast and expected to predict the north star. Historical correlation is weak support (grade B); the best support is past changes that moved both. If a change moves the reading metric but not the north star, it is not a win.
+2. **Every reading metric gets a quality guardrail**: the north star (or the closest downstream outcome) **per randomized unit**, e.g. paid accounts per trial started. Agree its non-inferiority margin with the person who owns the downstream outcome **before** the test or launch, in writing. It is often too rare to be powered: say so before launch (see `experiment-design`).
+   The conversion from reading metric to north star (e.g. activated → paid) is a **diagnostic**, not a guardrail. A change that lifts the reading metric brings in new, marginal users, so this rate can fall even when nothing is wrong, or hold while paid accounts fall. Any rate whose denominator the change can alter has the same problem (retention among free users, conversion among trials).
 3. **Upstream signals are not outcomes.** Clicks, page views, step entries and form starts are diagnostics. A test whose primary metric is upstream is released only if the reading metric and the guardrails did not get worse.
-4. **One definition per system.** If two systems (e.g. product analytics and CRM) define "conversion" differently, never join their numbers or substitute one for the other. Use each for what it is good at, for example product analytics for test reading and the CRM for downstream revenue.
+4. **One definition per system.** If two systems (e.g. product analytics and CRM) define "conversion" differently, never add up or substitute one system's number for the other's. To follow users from one system to the other (test arm → revenue), reconcile them at record level with a shared identifier, and document the join rate, deduplication and windows.
 5. **Money is a proxy until it is cash.** Translate impact with one of two models and label it:
    - **Avoided cost**: Δoutcomes × marginal cost per outcome (what you would have paid to buy those outcomes through your current cheapest scalable channel).
    - **Revenue per outcome**: Δoutcomes × expected revenue per outcome over a stated horizon.
-   Both are efficiency proxies, grade C, not realized cash.
+   Both are efficiency proxies, grade C, not realized cash. Avoided cost becomes a saving only if acquisition spend is actually cut; until then call it acquisition-equivalent value.
 
 ## Building a tree
 
 1. Write the north star in one sentence and check: does it go up only when customers get value?
 2. List candidate drivers and keep three at most. For each, say why you believe it drives the north star, with grade.
 3. Pick the reading metric: the fastest driver that is still close to the north star. Check that there is enough volume for it to move detectably (see `experiment-design`).
-4. Add guardrails: one for quality (reading → north star), one for cost, one for customer experience.
+4. Add guardrails, each per unit of the population you randomize or report on: one for quality (north star per unit), one for cost, one for customer experience. Keep conditional rates (reading → north star) as diagnostics.
 5. Write definitions: numerator, denominator, window, system of record, owner.
 6. **Delayed metrics:** if a metric needs time to mature (conversion within 14 days, retention at day 30), define its window from each user's start date and report it **by start cohort**. Exclude cohorts whose window hasn't closed yet; otherwise recent periods always look worse.
 
@@ -66,7 +67,9 @@ Mix effect:   =SUMPRODUCT(C2:C5-B2:B5,D2:D5)
 Interaction:  =SUMPRODUCT(C2:C5-B2:B5,E2:E5-D2:D5)
 ```
 
-Choose segments that plausibly differ in rate: acquisition channel, device, plan, country, new vs returning. If most of the change is mix, the product didn't get better; the traffic changed.
+Choose segments that plausibly differ in rate: acquisition channel, device, plan, country, new vs returning.
+
+The decomposition is **descriptive**: it shows where the change happened, not what caused it. If most of the change is mix, don't credit a product change unless you have evidence it caused the mix shift. If the rate effect is negative, conversion within segments did not improve. Causes need a comparison (a test, or a comparison group), grade B at best without one.
 
 ## Output template
 
@@ -91,6 +94,7 @@ Value model: avoided cost / revenue per outcome. Inputs: <values, source>. Label
 - Celebrating a rate increase that the mix explains.
 - Joining two systems' numbers because the metric has the same name.
 - Reporting avoided cost as savings in the P&L.
+- Using a conditional rate (activated → paid) as a guardrail in a test that changes who activates.
 
 ## Sources
 
