@@ -8,6 +8,7 @@ A test run on two fixtures built with known traps (`evals/`) found four gaps. Fo
 - **T02 Missing inputs.** "Ask for if missing" did not say whether to stop or proceed. Every skill now asks only for what would change the verdict, uses visible placeholders for the rest and never invents a number, owner or date.
 - **T03 Output language.** Every skill now writes in the user's language, translating template headings and keeping grade letters and pp.
 - **T04 B2B pricing.** `evidence-plan` covered consumer rules only. Added the evidence of demand for business buyers (signed pilot, priced letter of intent, paid pre-order) and the checks on contracts, invoicing and buyer-side sign-off. Platform commissions added to the consumer rule.
+- **T05 Lens count.** The `red-team-review` description listed "risk and compliance" so that the five lenses read as six; now "risk & compliance", matching the lens table.
 - **Evals.** New `evals/` folder with three fixtures (traps and expected behaviours) and a set of triggering prompts. First step toward the benchmark deferred below.
 
 ## Unreleased: fixes from the first external review (December 2026)

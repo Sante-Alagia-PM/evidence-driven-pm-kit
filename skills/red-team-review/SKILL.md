@@ -1,6 +1,6 @@
 ---
 name: red-team-review
-description: Stress-tests a product plan, spec, experiment or recommendation from five lenses (customer, data, engineering, business, risk and compliance), each with concrete failure scenarios and veto conditions, then distills only the decisions the owner must make. Use before a plan goes to stakeholders, when a proposal feels too comfortable, or when asked to "poke holes", "challenge" or "review critically".
+description: Stress-tests a product plan, spec, experiment or recommendation from five lenses (customer, data, engineering, business, risk & compliance), each with concrete failure scenarios and veto conditions, then distills only the decisions the owner must make. Use before a plan goes to stakeholders, when a proposal feels too comfortable, or when asked to "poke holes", "challenge" or "review critically".
 license: MIT. Complete terms in LICENSE.txt
 ---
 
