@@ -85,7 +85,7 @@ For each assumption under test, write in advance:
 Rules for the bar:
 - **Every threshold, in every row of the tests table, states its basis**: break-even, a reference rate or a prior result. A round number or a word like "most" with no basis is not a bar.
 - **Freeze the bar before collecting.** If a threshold depends on a model (e.g. break-even), finish the model and write the threshold down before the test starts.
-- **Read once, at a planned point.** Fix the sample or the window in advance and read the result at the end. Checking repeatedly and stopping as soon as an interval clears the threshold inflates false results well beyond the nominal 5%. If you must monitor, use a sequential method with corrected bounds.
+- **Read once, at a planned point.** Fix the sample or the window in advance and read the result at the end. Checking repeatedly and stopping as soon as an interval clears the threshold inflates false results well beyond the nominal 5%. If you must monitor, use a sequential method with corrected bounds. **Extending after an unclear result is another look**: allowed only if planned before launch as a two-stage design with adjusted bounds. Otherwise an unclear result is reported as directional.
 - **An explicit unclear band** between support and refute, with what the team does in that case.
 - **The denominator is everyone eligible who was exposed**, not only the people who already said yes.
 - **Small samples:** with fewer than about 30 units, check that the support and refute thresholds are far enough apart for the sample to tell them apart (their confidence intervals should not overlap). If they overlap, enlarge the sample or say upfront that the result will only be directional.

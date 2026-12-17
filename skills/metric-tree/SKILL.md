@@ -57,8 +57,8 @@ When an overall rate changes, decompose it before attributing it to anything you
 
 For segments *i* with weight *w* (share of volume) and rate *r*:
 
-- **Rate effect** = Σ (r_new − r_base) × w_base, meaning each segment converts differently.
-- **Mix effect** = Σ (w_new − w_base) × r_base, meaning the volume shifted toward segments that already convert better or worse.
+- **Rate effect** = Σ (r_new − r_base) × w_base, meaning conversion changed within segments, at the old mix.
+- **Mix effect** = Σ (w_new − w_base) × r_base, meaning volume shifted toward segments that already converted better or worse, at the old rates.
 - **Interaction** = Σ (w_new − w_base) × (r_new − r_base).
 
 The three add up to the total change. Spreadsheet version, with base weights in B, new weights in C, base rates in D and new rates in E:

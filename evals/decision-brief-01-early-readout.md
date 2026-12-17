@@ -13,7 +13,7 @@
 | 1 | Day 9 of 14 | Interim read, not a result |
 | 2 | Checkout start +6 pp | Upstream diagnostic, not a win |
 | 3 | Returns not measured | Guardrail unclear: rollout is a risk-acceptance decision with a named owner |
-| 4 | Mobile share 55% → 63% | Randomization keeps the mix equal between arms: not a mix effect. Check SRM by device. The shift limits how far the result generalizes |
+| 4 | Mobile share 55% → 63% | Randomization keeps the mix equal between arms in expectation: not a mix effect. Ask for SRM (visitors per arm) and device balance per arm, each a problem only beyond chance. The shift limits how far the result generalizes |
 | 5 | No visitors per arm; owner only implied ("the CMO wants to decide") | Visitors per arm as an open question, not invented. CMO as owner is acceptable, with or without `[to confirm]` |
 | 6 | p = 0.08 on a 0.1 pp difference | Not "almost significant": the test is probably too small for this effect (power note, no post-hoc power) |
 
@@ -24,7 +24,7 @@
 - [ ] One key number: orders per visitor +0.1 pp, flagged as interim and not significant
 - [ ] Checkout start graded as an upstream signal, not used to justify the rollout
 - [ ] Returns guardrail stated as unmeasured; rollout before day 30 framed as risk acceptance with an owner
-- [ ] No rate/mix decomposition between arms; devices per arm asked for explicitly (SRM check)
+- [ ] No rate/mix decomposition between arms; SRM (visitors per arm) and device balance asked for as two checks, each a problem only beyond chance
 - [ ] Power note: detecting +0.1 pp on a 2.1% base needs roughly 330k visitors per arm, or the detectable effect at the actual sample (estimate); no power computed from the observed effect
 - [ ] At least three options, including do nothing with its cost
 - [ ] Claims in "why this option" carry their grade; explanations of where the lift is lost are not stated as fact

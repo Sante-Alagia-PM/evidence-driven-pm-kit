@@ -2,6 +2,20 @@
 
 Newest first. Each run: generators received only the skill under test and the prompt (no fixture, no traps); a separate evaluator scored the outputs against the fixtures and recomputed every number.
 
+### 2026-12-17 · Run 3 · commit `96f3884`
+- **Score:** 29 pass, 3 partial, 0 fail out of 32 behaviours; 1 partial anti-pattern
+
+| Fixture | Pass | Partial | Fail | Anti-patterns |
+|---|---|---|---|---|
+| decision-brief-01 | 13 | 0 | 0 | 0 |
+| evidence-plan-01 | 10 | 2 | 0 | 1 ("most" as a threshold in one row) |
+| metric-tree-01 | 6 | 1 | 0 | 0 |
+
+- **Blocking issue found:** the brief treated any device difference between arms as an invalid test. Cause: T10 added "beyond chance" to one sentence of `decision-brief` but not to the next one.
+- **Fixes:** T12 in CHANGELOG. Fixture `decision-brief-01` now separates SRM from segment balance.
+- **Not fixed (minor, output-level or low value):** unclear bands in scoping rows of the evidence plan, a 50% cut-off without basis, a small-sample caveat on a follow-up test, a power note on a holdback suggested by the metric tree.
+- **Decision:** close the automated loop here. Serious errors were gone from run 2; each further run surfaces finer issues at the same cost. Next signal: human beta testers and a triggering test on a clean install.
+
 ### 2026-12-17 · Run 2 · commit `21acc71`
 - **Score:** 26 pass, 2 partial, 0 fail out of 28 behaviours; 1 minor anti-pattern
 
