@@ -18,6 +18,8 @@ A metric tree says what "better" means before anyone ships anything, and stops a
 ## Conventions (short form)
 
 - Grades: **A** causal, **B** measured, **C** estimated, **D** assumed. No number without a source and period or an **estimate** label. Rate differences in **pp**.
+- Write in the user's language and translate the template headings. Keep the grade letters (A–D) and the pp unit.
+- Missing inputs: ask only for what would change the verdict. Otherwise proceed with a visible placeholder (e.g. `[to confirm]`) and list it as an open question. Never invent a number, an owner or a date.
 
 ## The four layers
 
@@ -70,6 +72,8 @@ Interaction:  =SUMPRODUCT(C2:C5-B2:B5,E2:E5-D2:D5)
 Choose segments that plausibly differ in rate: acquisition channel, device, plan, country, new vs returning.
 
 The decomposition is **descriptive**: it shows where the change happened, not what caused it. If most of the change is mix, don't credit a product change unless you have evidence it caused the mix shift. If the rate effect is negative, conversion within segments did not improve. Causes need a comparison (a test, or a comparison group), grade B at best without one.
+
+**Don't decompose between the arms of a randomized test.** Randomization makes the segment mix equal in every arm, so there is no mix effect to separate. If the mix differs between arms, assignment is broken (a sample ratio mismatch within that segment): find the cause before reading any result. Rate/mix decomposition is for comparisons over time or between groups that were not randomized: this month vs last, before vs after a launch, one market vs another.
 
 ## Output template
 

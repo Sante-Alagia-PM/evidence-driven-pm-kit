@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased: fixes from the beta test run (17 December 2026)
+
+A test run on two fixtures built with known traps (`evals/`) found four gaps. Formulas were checked numerically: rate/mix decomposition sums exactly to the total change; Lehr's rule underestimates the exact two-proportion sample by 0.4–0.8% for small effects and by about 7% for a +20% relative effect, which the existing "confirm with a calculator" note covers.
+
+- **T01 Rate vs mix in randomized tests.** `decision-brief` and `metric-tree` asked to decompose any rate that moved, including between the arms of an A/B test, where the mix is equal by design. Decomposition is now limited to comparisons over time or between non-randomized groups; a mix difference between arms is treated as a sample ratio mismatch. `experiment-design` checks SRM within the main segments too. Added to `docs/conventions.md`.
+- **T02 Missing inputs.** "Ask for if missing" did not say whether to stop or proceed. Every skill now asks only for what would change the verdict, uses visible placeholders for the rest and never invents a number, owner or date.
+- **T03 Output language.** Every skill now writes in the user's language, translating template headings and keeping grade letters and pp.
+- **T04 B2B pricing.** `evidence-plan` covered consumer rules only. Added the evidence of demand for business buyers (signed pilot, priced letter of intent, paid pre-order) and the checks on contracts, invoicing and buyer-side sign-off. Platform commissions added to the consumer rule.
+- **Evals.** New `evals/` folder with three fixtures (traps and expected behaviours) and a set of triggering prompts. First step toward the benchmark deferred below.
+
 ## Unreleased: fixes from the first external review (December 2026)
 
 An external review of the beta found method errors in the skills and the worked examples. Each finding was checked against the files before changing anything. IDs refer to the review.

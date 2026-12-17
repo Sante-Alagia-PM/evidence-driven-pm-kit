@@ -18,5 +18,5 @@ Feedback, bug reports and proposals are welcome.
 ## Pull requests
 
 1. Fork, branch, change.
-2. Explain in the PR what problem the change solves and how you tested it (paste a short before/after output).
+2. Explain in the PR what problem the change solves and how you tested it (paste a short before/after output). If you change a `SKILL.md`, run the matching fixture in [`evals/`](evals/); if you fix a new trap, add a fixture for it.
 3. Keep `SKILL.md` front matter valid: `name` matches the folder, `description` says what the skill does and when to use it.

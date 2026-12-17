@@ -19,6 +19,8 @@ Most product decisions don't need an A/B test. They need the right evidence for 
 
 - Grades: **A** causal, **B** measured or observed, **C** estimated with stated assumptions, **D** assumed. No number without a source or an **estimate** label. Rate differences in **pp**.
 - **What people say they will do is grade D. What they did is grade B.**
+- Write in the user's language and translate the template headings. Keep the grade letters (A–D) and the pp unit.
+- Missing inputs: ask only for what would change the verdict. Otherwise proceed with a visible placeholder (e.g. `[to confirm]`) and list it as an open question. Never invent a number, an owner or a date.
 
 ## Process
 
@@ -67,7 +69,8 @@ Rules of choice:
 - **Never interview to validate a price or a prediction.** Use behaviour: a fake door, a pre-order, a pilot contract.
 - **If the decision is a cheap, reversible two-way door**, skip validation: ship with monitoring and kill criteria.
 - **If there isn't the volume for an A/B test**, combine a weaker method with a staged rollout and say the result is grade B.
-- **Price, paywall and plan changes:** before testing, check consumer-protection rules in each market and the app store or platform rules on subscriptions, trials and price differences. Removing a free feature from existing users may need notice.
+- **Price, paywall and plan changes:** before testing, check consumer-protection rules in each market and the app store or platform rules on subscriptions, trials, price differences and commissions. Removing a free feature from existing users may need notice.
+- **Selling to businesses:** the evidence of demand is a signed pilot, a letter of intent with a price or a paid pre-order, not stated interest. Before testing a price, check price-change and notice clauses in existing contracts, invoicing and tax treatment, and who signs off on the buyer's side: the person who likes the product is often not the one who pays.
 
 ### 5. Set the bar before collecting
 For each assumption under test, write in advance:

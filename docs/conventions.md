@@ -35,6 +35,18 @@ Rules:
 3. Supporting evidence, strongest first.
 4. Risks, what would change the verdict, and who owns each risk.
 
+## Rate vs mix
+
+Decompose a rate change into rate, mix and interaction only for comparisons over time or between groups that were not randomized. Between the arms of a randomized test the mix is equal by design; a mix difference between arms is a sample ratio mismatch to investigate, not a mix effect.
+
+## Missing inputs
+
+Ask only for what would change the verdict. For everything else, proceed with a visible placeholder (e.g. `[to confirm]`) and list it as an open question. Never invent a number, an owner or a date to fill a gap.
+
+## Language
+
+Write in the user's language and translate the template headings. Keep the grade letters (A–D) and the pp unit so that outputs stay comparable across languages.
+
 ## Ownership of risk
 
 When an analytical choice (a window, a filter, a model assumption) creates a risk, name who made the choice. If the assistant made it, the assistant says so.

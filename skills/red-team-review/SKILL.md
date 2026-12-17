@@ -18,6 +18,8 @@ A plan that has only been reviewed by people who like it has not been reviewed. 
 
 - Grades: **A** causal, **B** measured, **C** estimated, **D** assumed. No number without a source or an **estimate** label.
 - **The lenses agreeing is not evidence.** They are perspectives produced by the same reviewer. Agreement means the plan survived scrutiny from those angles; it does not raise any evidence grade.
+- Write in the user's language and translate the template headings. Keep the grade letters (A–D) and the pp unit.
+- Missing inputs: ask only for what would change the verdict. Otherwise proceed with a visible placeholder (e.g. `[to confirm]`) and list it as an open question. Never invent a number, an owner or a date.
 
 ## The five lenses
 

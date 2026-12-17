@@ -49,6 +49,10 @@ Every principle is mapped to a public source in [`docs/references.md`](docs/refe
 
 All data is invented.
 
+## Evals
+
+[`evals/`](evals/) holds test fixtures with known traps and the behaviours each skill must show, plus a set of prompts for checking when each skill triggers. Run them before and after any change to a `SKILL.md`.
+
 ## Install
 
 - **Claude Code:** copy any folder under `skills/` into `~/.claude/skills/` (personal) or `.claude/skills/` (project).

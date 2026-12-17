@@ -18,6 +18,8 @@ A backlog is a list of bets. This skill makes each bet's evidence visible, so th
 ## Conventions (short form)
 
 - Grades: **A** causal, **B** measured, **C** estimated, **D** assumed. No number without a source or an **estimate** label. Rate differences in **pp**.
+- Write in the user's language and translate the template headings. Keep the grade letters (A–D) and the pp unit.
+- Missing inputs: ask only for what would change the verdict. Otherwise proceed with a visible placeholder (e.g. `[to confirm]`) and list it as an open question. Never invent a number, an owner or a date.
 
 ## Intake: four gates
 
