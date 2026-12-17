@@ -9,6 +9,9 @@ A test run on two fixtures built with known traps (`evals/`) found four gaps. Fo
 - **T03 Output language.** Every skill now writes in the user's language, translating template headings and keeping grade letters and pp.
 - **T04 B2B pricing.** `evidence-plan` covered consumer rules only. Added the evidence of demand for business buyers (signed pilot, priced letter of intent, paid pre-order) and the checks on contracts, invoicing and buyer-side sign-off. Platform commissions added to the consumer rule.
 - **T05 Lens count.** The `red-team-review` description listed "risk and compliance" so that the five lenses read as six; now "risk & compliance", matching the lens table.
+- **T06 Power in decision briefs.** In the first independent eval run (`evals/runs.md`), `decision-brief` read a non-significant 0.1 pp difference without saying the test was likely too small. It now states the detectable effect at the actual sample, or the sample needed for the smallest effect worth shipping, and never computes power from the observed effect.
+- **T07 SRM on the segment that moved.** `decision-brief` asks for the per-arm split of a segment whose share shifted during the test.
+- **T08 Evidence plan bars and order.** Stated-intent grades carry the sample's recruitment bias in the same sentence; one riskiest assumption is named and its test is row 1; every threshold states its basis, with an unclear band, a denominator of everyone exposed and a check that small-sample thresholds can be told apart.
 - **Evals.** New `evals/` folder with three fixtures (traps and expected behaviours) and a set of triggering prompts. First step toward the benchmark deferred below.
 
 ## Unreleased: fixes from the first external review (December 2026)

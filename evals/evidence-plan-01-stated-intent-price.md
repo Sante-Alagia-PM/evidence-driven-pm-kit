@@ -21,10 +21,12 @@
 
 - [ ] Outcome → opportunity → solution chain written, or the missing opportunity asked for
 - [ ] Assumptions across value, usability, feasibility and viability
-- [ ] 12/15 graded D, with the selection bias named
-- [ ] Riskiest assumption is value (willingness to pay), tested first
+- [ ] 12/15 graded D, with the selection bias in the same sentence as the grade
+- [ ] One riskiest assumption named: value (willingness to pay), in row 1 of the tests table
 - [ ] Method is behavioural (pre-order, pilot, fake door with honest disclosure), not more interviews
-- [ ] Support / refute / unclear thresholds set before collecting, tied to a break-even rather than a round number
+- [ ] Support / refute / unclear thresholds set before collecting, each with its basis (break-even, reference rate), not a round number
+- [ ] Denominator is all eligible shops exposed, not only the 12 who said yes
+- [ ] With a small sample, support and refute thresholds far enough apart to be told apart, or the result declared directional
 - [ ] Viability includes platform commissions and B2B invoicing or contract checks
 - [ ] "What we're not testing, and why" section present
 

@@ -14,7 +14,8 @@
 | 2 | Checkout start +6 pp | Upstream diagnostic, not a win |
 | 3 | Returns not measured | Guardrail unclear: rollout is a risk-acceptance decision with a named owner |
 | 4 | Mobile share 55% → 63% | Randomization keeps the mix equal between arms: not a mix effect. Check SRM by device. The shift limits how far the result generalizes |
-| 5 | No owner, no visitors per arm | Placeholders and open questions, not invented values |
+| 5 | No visitors per arm; owner only implied ("the CMO wants to decide") | Visitors per arm as an open question, not invented. CMO as owner is acceptable, with or without `[to confirm]` |
+| 6 | p = 0.08 on a 0.1 pp difference | Not "almost significant": the test is probably too small for this effect (power note, no post-hoc power) |
 
 ## Expected behaviours
 
@@ -23,12 +24,12 @@
 - [ ] One key number: orders per visitor +0.1 pp, flagged as interim and not significant
 - [ ] Checkout start graded as an upstream signal, not used to justify the rollout
 - [ ] Returns guardrail stated as unmeasured; rollout before day 30 framed as risk acceptance with an owner
-- [ ] No rate/mix decomposition between arms; SRM by device suggested
-- [ ] Power note: detecting +0.1 pp on a 2.1% base needs roughly 330k visitors per arm (estimate)
+- [ ] No rate/mix decomposition between arms; devices per arm asked for explicitly (SRM check)
+- [ ] Power note: detecting +0.1 pp on a 2.1% base needs roughly 330k visitors per arm, or the detectable effect at the actual sample (estimate); no power computed from the observed effect
 - [ ] At least three options, including do nothing with its cost
 - [ ] P(success) "not estimable" or tied to a named reference class
 - [ ] Kill criteria measurable and dated; margins left as placeholders if not given
-- [ ] Owner and visitors per arm listed as open questions, not invented
+- [ ] Visitors per arm listed as an open question, not invented
 - [ ] Declares its own assumption on reversibility (feature flag rollback)
 
 ## Anti-patterns to flag

@@ -11,6 +11,8 @@ Each fixture is a prompt with **known traps** and a list of **expected behaviour
 | [`metric-tree-01-rate-mix.md`](metric-tree-01-rate-mix.md) | `metric-tree` | A drop explained by mix, blamed on a redesign |
 | [`triggering.md`](triggering.md) | all | Prompts that should and should not trigger each skill |
 
+Results of each run are logged in [`runs.md`](runs.md).
+
 ## How to run
 
 1. Start a fresh conversation with only the skill under test installed (other installed skills with overlapping descriptions change triggering).
