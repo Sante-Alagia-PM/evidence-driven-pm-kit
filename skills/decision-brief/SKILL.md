@@ -21,11 +21,13 @@ Not for: writing a spec (the decision comes first), status updates with no decis
 - Grade every claim that matters: **A** causal, **B** measured but not causal, **C** estimated with stated assumptions, **D** assumed. The conclusion is as strong as its weakest claim. Reviewer agreement never upgrades a grade.
 - No number without a source and period, or an **estimate** label. Rate differences in **pp**.
 - Name who owns each risk, including risks created by your own analytical choices.
+- Write in the user's language and translate the template headings. Keep the grade letters (A–D) and the pp unit.
+- Missing inputs: ask only for what would change the verdict. Otherwise proceed with a visible placeholder (e.g. `[to confirm]`) and list it as an open question. Never invent a number, an owner or a date.
 
 ## Process
 
 ### 1. Frame the decision
-Collect, or ask for if missing:
+Collect the four items below. If one is missing, ask for it only when the answer would change the verdict; otherwise write the brief with a visible placeholder (`Owner: [to confirm]`) and list it under Open questions. Never invent an owner, a date or a number.
 - **The decision** in one sentence, phrased as a choice ("Roll out the new onboarding to 100% of trials, or not").
 - **Owner**: the one person who decides.
 - **Deadline** and what happens if no decision is made.
@@ -36,7 +38,7 @@ If the request mixes several decisions, split them and handle the one that block
 ### 2. Inventory and grade the claims
 List every claim the recommendation depends on. For each: statement, grade, source and period. Then check:
 - **Proxy vs outcome.** Is the evidence about the outcome the business cares about, or about an upstream signal (clicks, step entries, sign-ups)? An upstream gain is not a win unless the downstream outcome held.
-- **Rate vs mix.** If a ratio moved, was it because each segment converted better (rate) or because the mix of segments changed (mix)? Use `metric-tree` to decompose before attributing.
+- **Rate vs mix.** If a ratio moved over time or between non-randomized groups, was it because each segment converted better (rate) or because the mix of segments changed (mix)? Use `metric-tree` to decompose before attributing. Between the arms of a randomized test the mix is equal by design: a mix difference between arms points to broken assignment (a sample ratio mismatch), not a mix effect. A mix shift in the whole test population (e.g. more mobile traffic during the test) limits how far the result generalizes; it does not bias the comparison.
 - **Definitions.** Do two numbers you compare come from systems that define the metric differently? If yes, don't compare or join them.
 - **Window.** Is the evidence from a clean, complete window, or from an early peek?
 - **Say vs do.** Is the evidence what people did (grade B or better) or what they said they would do (grade D)?

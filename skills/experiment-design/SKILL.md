@@ -20,6 +20,8 @@ Hand-offs: use this skill when `evidence-plan` has shown that a controlled test 
 
 - Grades: **A** causal, **B** measured, **C** estimated, **D** assumed. No number without a source and period or an **estimate** label. Rate differences in **pp**.
 - Sample sizes here are planning estimates. Confirm duration with a proper calculator before committing.
+- Write in the user's language and translate the template headings. Keep the grade letters (A–D) and the pp unit.
+- Missing inputs: ask only for what would change the verdict. Otherwise proceed with a visible placeholder (e.g. `[to confirm]`) and list it as an open question. Never invent a number, an owner or a date.
 
 ## Process
 
@@ -107,7 +109,7 @@ Inconclusive: record it in the decision log as a result, not as a failure.
 - For tests whose primary metric is upstream: ship only if the reading metric and the downstream outcome did not get worse.
 
 ### 8. During the test
-- **Sample ratio mismatch** (observed split vs planned allocation, chi-square test) in the first days and at readout. An SRM invalidates the comparison until its cause is found.
+- **Sample ratio mismatch** (observed split vs planned allocation, chi-square test) in the first days and at readout, overall and within the main segments (device, channel). An SRM invalidates the comparison until its cause is found. A segment mix that differs between arms is an SRM, not a mix effect.
 - **No peeking-driven decisions.** Repeatedly checking significance and stopping, declaring or ramping to 100% when it looks good inflates false positives well above the nominal 5%. Decide at the planned sample, or use a sequential method designed for continuous monitoring. Interim "directional" readings from any tool are not results.
 - **Guardrail checks** at pre-agreed points, with pre-agreed stop thresholds.
 - **Twyman's law**: a result that looks surprisingly good is more likely a bug than a breakthrough. Check before celebrating.
