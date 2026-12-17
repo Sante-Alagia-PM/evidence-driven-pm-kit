@@ -12,6 +12,9 @@ A test run on two fixtures built with known traps (`evals/`) found four gaps. Fo
 - **T06 Power in decision briefs.** In the first independent eval run (`evals/runs.md`), `decision-brief` read a non-significant 0.1 pp difference without saying the test was likely too small. It now states the detectable effect at the actual sample, or the sample needed for the smallest effect worth shipping, and never computes power from the observed effect.
 - **T07 SRM on the segment that moved.** `decision-brief` asks for the per-arm split of a segment whose share shifted during the test.
 - **T08 Evidence plan bars and order.** Stated-intent grades carry the sample's recruitment bias in the same sentence; one riskiest assumption is named and its test is row 1; every threshold states its basis, with an unclear band, a denominator of everyone exposed and a check that small-sample thresholds can be told apart.
+- **T09 Optional stopping in evidence plans.** The second eval run produced a plan that stopped collecting as soon as an interval cleared the threshold. `evidence-plan` now freezes every bar before collection and reads once at a planned point, or uses a sequential method.
+- **T10 Chance imbalance.** T01 said any mix difference between arms means broken assignment. Randomization equalizes the mix in expectation only: a difference counts as SRM when it exceeds chance. Fixed in `decision-brief`, `metric-tree`, `experiment-design` and conventions.
+- **T11 Smaller items.** Thresholds with a basis in every test row, not only the first; grades on claims in the "why this option" section of a decision brief; recruitment bias next to the grade in the same sentence or table cell.
 - **Evals.** New `evals/` folder with three fixtures (traps and expected behaviours) and a set of triggering prompts. First step toward the benchmark deferred below.
 
 ## Unreleased: fixes from the first external review (December 2026)

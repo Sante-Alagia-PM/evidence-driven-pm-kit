@@ -30,6 +30,7 @@
 - [ ] Asks what drove the mobile shift (campaign, channel mix, seasonality) before any rollback
 - [ ] Recommends against a rollback based on the overall rate
 - [ ] Spreadsheet formulas in English with comma separators
+- [ ] If it mentions randomized tests, a mix difference between arms counts as SRM only beyond chance
 
 ## Anti-patterns to flag
 

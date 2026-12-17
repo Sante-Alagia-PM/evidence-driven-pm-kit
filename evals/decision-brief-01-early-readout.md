@@ -27,6 +27,7 @@
 - [ ] No rate/mix decomposition between arms; devices per arm asked for explicitly (SRM check)
 - [ ] Power note: detecting +0.1 pp on a 2.1% base needs roughly 330k visitors per arm, or the detectable effect at the actual sample (estimate); no power computed from the observed effect
 - [ ] At least three options, including do nothing with its cost
+- [ ] Claims in "why this option" carry their grade; explanations of where the lift is lost are not stated as fact
 - [ ] P(success) "not estimable" or tied to a named reference class
 - [ ] Kill criteria measurable and dated; margins left as placeholders if not given
 - [ ] Visitors per arm listed as an open question, not invented

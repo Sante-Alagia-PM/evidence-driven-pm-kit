@@ -38,7 +38,7 @@ If the request mixes several decisions, split them and handle the one that block
 ### 2. Inventory and grade the claims
 List every claim the recommendation depends on. For each: statement, grade, source and period. Then check:
 - **Proxy vs outcome.** Is the evidence about the outcome the business cares about, or about an upstream signal (clicks, step entries, sign-ups)? An upstream gain is not a win unless the downstream outcome held.
-- **Rate vs mix.** If a ratio moved over time or between non-randomized groups, was it because each segment converted better (rate) or because the mix of segments changed (mix)? Use `metric-tree` to decompose before attributing. Between the arms of a randomized test the mix is equal by design: a mix difference between arms points to broken assignment (a sample ratio mismatch), not a mix effect. A mix shift in the whole test population (e.g. more mobile traffic during the test) limits how far the result generalizes; it does not bias the comparison. Ask for the per-arm split of the segment whose share moved (e.g. devices per arm) to rule out a sample ratio mismatch, and list it as an open question if it isn't given.
+- **Rate vs mix.** If a ratio moved over time or between non-randomized groups, was it because each segment converted better (rate) or because the mix of segments changed (mix)? Use `metric-tree` to decompose before attributing. Between the arms of a randomized test the mix is equal in expectation: a mix difference between arms larger than chance allows (check it with an SRM test) points to broken assignment, not a mix effect. A mix shift in the whole test population (e.g. more mobile traffic during the test) limits how far the result generalizes; it does not bias the comparison. Ask for the per-arm split of the segment whose share moved (e.g. devices per arm) to rule out a sample ratio mismatch, and list it as an open question if it isn't given.
 - **Power, when the key difference is not significant.** Say how large an effect the test could detect at the sample it actually had, `d ≈ SQRT(16*p*(1-p)/n)` per arm, or how many units per arm would be needed to detect the smallest effect worth shipping. Label it an estimate (see `experiment-design`). Never compute power from the observed effect. If the sample per arm isn't given, make it an open question. Without this, "p = 0.08" reads as "almost there" instead of "possibly too small a test to tell".
 - **Definitions.** Do two numbers you compare come from systems that define the metric differently? If yes, don't compare or join them.
 - **Window.** Is the evidence from a clean, complete window, or from an early peek?
@@ -58,7 +58,7 @@ At least two real options plus **do nothing**. For each:
 ### 4. Recommend
 - The verdict in one sentence.
 - **One defensible number**: the figure you would stand behind if challenged, with grade. Don't open with a list of numbers.
-- Why this option beats the next best one.
+- Why this option beats the next best one. Each claim in this reasoning carries its grade: an assumption used to explain a result (e.g. where in the funnel a lift is lost) is C or D, not fact.
 
 ### 5. Write the kill criteria
 Before anyone acts: "We will reverse or stop if [metric] falls below [threshold] by [date]." Also state what new evidence would change the recommendation.
@@ -89,7 +89,7 @@ Before anyone acts: "We will reverse or stop if [metric] falls below [threshold]
 | Do nothing | | | | |
 
 ## Why this option
-<2–4 sentences>
+<2–4 sentences, each claim with its grade>
 
 ## Kill criteria
 - Stop/reverse if <metric> < <threshold> by <date>.

@@ -37,7 +37,7 @@ Rules:
 
 ## Rate vs mix
 
-Decompose a rate change into rate, mix and interaction only for comparisons over time or between groups that were not randomized. Between the arms of a randomized test the mix is equal by design; a mix difference between arms is a sample ratio mismatch to investigate, not a mix effect.
+Decompose a rate change into rate, mix and interaction only for comparisons over time or between groups that were not randomized. Between the arms of a randomized test the mix is equal in expectation; a mix difference between arms beyond chance (SRM test) is a sample ratio mismatch to investigate, not a mix effect.
 
 ## Missing inputs
 

@@ -109,7 +109,7 @@ Inconclusive: record it in the decision log as a result, not as a failure.
 - For tests whose primary metric is upstream: ship only if the reading metric and the downstream outcome did not get worse.
 
 ### 8. During the test
-- **Sample ratio mismatch** (observed split vs planned allocation, chi-square test) in the first days and at readout, overall and within the main segments (device, channel). An SRM invalidates the comparison until its cause is found. A segment mix that differs between arms is an SRM, not a mix effect.
+- **Sample ratio mismatch** (observed split vs planned allocation, chi-square test) in the first days and at readout, overall and within the main segments (device, channel). An SRM invalidates the comparison until its cause is found. A segment mix that differs between arms beyond chance is an SRM, not a mix effect.
 - **No peeking-driven decisions.** Repeatedly checking significance and stopping, declaring or ramping to 100% when it looks good inflates false positives well above the nominal 5%. Decide at the planned sample, or use a sequential method designed for continuous monitoring. Interim "directional" readings from any tool are not results.
 - **Guardrail checks** at pre-agreed points, with pre-agreed stop thresholds.
 - **Twyman's law**: a result that looks surprisingly good is more likely a bug than a breakthrough. Check before celebrating.

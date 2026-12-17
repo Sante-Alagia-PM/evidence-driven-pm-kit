@@ -73,7 +73,7 @@ Choose segments that plausibly differ in rate: acquisition channel, device, plan
 
 The decomposition is **descriptive**: it shows where the change happened, not what caused it. If most of the change is mix, don't credit a product change unless you have evidence it caused the mix shift. If the rate effect is negative, conversion within segments did not improve. Causes need a comparison (a test, or a comparison group), grade B at best without one.
 
-**Don't decompose between the arms of a randomized test.** Randomization makes the segment mix equal in every arm, so there is no mix effect to separate. If the mix differs between arms, assignment is broken (a sample ratio mismatch within that segment): find the cause before reading any result. Rate/mix decomposition is for comparisons over time or between groups that were not randomized: this month vs last, before vs after a launch, one market vs another.
+**Don't decompose between the arms of a randomized test.** Randomization makes the segment mix equal in every arm in expectation, so there is no mix effect to separate. Small differences are chance. If the mix differs between arms beyond what chance allows (an SRM test on that segment's split), assignment is broken: find the cause before reading any result. Rate/mix decomposition is for comparisons over time or between groups that were not randomized: this month vs last, before vs after a launch, one market vs another.
 
 ## Output template
 

@@ -49,7 +49,7 @@ Plot each assumption:
 
 Test first what is **high importance and weak evidence (C or D)**. Don't spend effort confirming what you already know or what wouldn't change the decision.
 
-When an assumption rests on what people said, write the grade together with how the sample was recruited, in the same sentence: "12 of 15 said they would pay: grade D, from owners who agreed to an interview and were likely interested already".
+When an assumption rests on what people said, write the grade next to how the sample was recruited (same sentence or same table cell), never in separate sections: "12 of 15 said they would pay: grade D, from owners who agreed to an interview and were likely interested already".
 
 Name **one** riskiest assumption. It is the one the first test addresses.
 
@@ -83,7 +83,9 @@ For each assumption under test, write in advance:
 - What the team will **do** in each case.
 
 Rules for the bar:
-- **Every threshold states its basis**: break-even, a reference rate or a prior result. A round number with no basis is not a bar.
+- **Every threshold, in every row of the tests table, states its basis**: break-even, a reference rate or a prior result. A round number or a word like "most" with no basis is not a bar.
+- **Freeze the bar before collecting.** If a threshold depends on a model (e.g. break-even), finish the model and write the threshold down before the test starts.
+- **Read once, at a planned point.** Fix the sample or the window in advance and read the result at the end. Checking repeatedly and stopping as soon as an interval clears the threshold inflates false results well beyond the nominal 5%. If you must monitor, use a sequential method with corrected bounds.
 - **An explicit unclear band** between support and refute, with what the team does in that case.
 - **The denominator is everyone eligible who was exposed**, not only the people who already said yes.
 - **Small samples:** with fewer than about 30 units, check that the support and refute thresholds are far enough apart for the sample to tell them apart (their confidence intervals should not overlap). If they overlap, enlarge the sample or say upfront that the result will only be directional.
@@ -91,8 +93,8 @@ Rules for the bar:
 Criteria set after seeing the results bend to fit them.
 
 ### 6. Sequence and stop
-- Run the cheapest test of the most important assumption first; a refuted value assumption makes usability tests pointless. In the tests table, that test is row 1. Preparatory work it needs (a break-even model to set its bar, a compliance check) is marked "in parallel" rather than listed ahead of it.
-- **Stop collecting when more evidence wouldn't change the decision.** That's the point to decide, not when certainty arrives.
+- Run the cheapest test of the most important assumption first; a refuted value assumption makes usability tests pointless. In the tests table, that test is row 1. Preparatory work it needs (a break-even model to set its bar, a compliance check) is marked "in parallel" with the test's setup rather than listed ahead of it, and is finished before collection starts.
+- **Stop collecting when more evidence wouldn't change the decision.** That's the point to decide, not when certainty arrives. Make this judgement at the planned read, not by watching an interval until it looks good.
 - Hand the result to `decision-brief`; record it with `decision-log`.
 
 ## Output template
