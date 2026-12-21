@@ -61,7 +61,7 @@ All data is invented.
 
 ## Status: beta
 
-The kit is in private beta until the public launch in January 2027. If you try it, [TESTING.md](TESTING.md) has short tasks and five feedback questions. Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+The kit is in public beta: the method has been through an external review and three eval runs, but not yet through many real teams. If you try it, [TESTING.md](TESTING.md) has short tasks and five feedback questions. Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What this kit is not
 
