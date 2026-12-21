@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased: new skill `funnel-audit` (21 December 2026)
+
+- **New skill `funnel-audit`.** Audits lead and sign-up funnels (ad, landing page, form, confirmation, first contact) against a library of 48 heuristics in `skills/funnel-audit/references/heuristics.md`. Each heuristic has a pass criterion, a mechanism, the expected direction of the fix on volume and on quality, and a basis (standard, research, practice, judgement) with sources.
+- **Fits the conventions.** Observations are grade B; the effect of a fix stays grade D until tested here, whatever the basis (rule 2). No uplift figures. Guardrails are the outcome per visitor, because a page change alters who converts (same reasoning as B03).
+- **Ranking without a script.** Priority = severity × status × reach × headroom × basis ÷ effort, with every factor shown so it can be recomputed. The focus step comes from the gap at the same step between devices or periods, not from absolute losses or drop rates across steps. Helper scripts stay out of scope, as decided in the first external review.
+- **Routes.** Each finding goes to fix first (measurement), fix (defect or obligation), fix and monitor, test with an outcome guardrail, or validate first, handing off to `evidence-plan`, `experiment-design` and `opportunity-backlog`.
+- **Example and evals.** `examples/democo/funnel-audit.md` audits DemoCo's trial sign-up page. New fixture `evals/funnel-audit-01-quote-form.md` with eight traps, and three triggering prompts (13–15). Not yet run: log the first run in `evals/runs.md`.
+
 ## Unreleased: fixes from the beta test run (17 December 2026)
 
 A test run on two fixtures built with known traps (`evals/`) found four gaps. Formulas were checked numerically: rate/mix decomposition sums exactly to the total change; Lehr's rule underestimates the exact two-proportion sample by 0.4–0.8% for small effects and by about 7% for a +20% relative effect, which the existing "confirm with a calculator" note covers.

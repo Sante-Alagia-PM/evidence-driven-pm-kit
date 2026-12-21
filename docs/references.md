@@ -24,6 +24,13 @@ Every principle in the kit comes from published work or from widely shared pract
 - **[Premortem]** Klein, G. (2007). Performing a project premortem. *Harvard Business Review*, September 2007.
 - **[Doors]** Bezos, J. (2016). 2015 Letter to Shareholders (Type 1 and Type 2 decisions). Amazon.
 - **[ADR]** Nygard, M. (2011). Documenting architecture decisions. Cognitect blog.
+- **[WCAG]** W3C (2023). Web Content Accessibility Guidelines (WCAG) 2.2. https://www.w3.org/TR/WCAG22/
+- **[CWV]** Google. Web Vitals. https://web.dev/articles/vitals
+- **[NNG-placeholders]** Nielsen Norman Group. Placeholders in form fields are harmful. https://www.nngroup.com/articles/form-design-placeholders/
+- **[Baymard-forms]** Baymard Institute. Usability testing of inline form validation (https://baymard.com/blog/inline-form-validation); 8 recommendations for creating effective input fields (https://baymard.com/learn/input-fields); Mobile form usability: never use inline labels (https://baymard.com/research-articles/mobile-forms-avoid-inline-labels).
+- **[Wroblewski]** Wroblewski, L. Inline validation in web forms. *A List Apart*. https://alistapart.com/article/inline-validation-in-web-forms/
+- **[LeadResponse]** Oldroyd, J. B., McElheran, K., Elkington, D. (2011). The short life of online sales leads. *Harvard Business Review*, 89(3), 28.
+- **[GDPR]** Regulation (EU) 2016/679, Art. 4(11) and Art. 7; Court of Justice of the EU, case C-673/17 *Planet49* (2019).
 
 ## Principle → source
 
@@ -67,3 +74,7 @@ Every principle in the kit comes from published work or from widely shared pract
 | Inconclusive ≠ no effect; report what the test could detect | decision-log, experiment-design | [KTX] |
 | Lens-based red-teaming with concrete failure scenarios | red-team-review | Kit's own synthesis; pre-mortem mode from [Premortem] |
 | Agreement among AI-generated reviewers doesn't raise evidence | conventions, red-team-review | Kit's own reasoning: outputs of the same model share its blind spots |
+| Funnel heuristics with a stated basis (standard, research, practice, judgement); basis never upgrades the grade for your product | funnel-audit | [WCAG], [CWV], [NNG-placeholders], [Baymard-forms], [Wroblewski], [LeadResponse], [GDPR]; the library and the basis scale are the kit's own |
+| Focus step from the gap at the same step between devices or periods, not from absolute losses | funnel-audit | Kit's own synthesis |
+| Audit priority = severity × reach × headroom × basis ÷ effort | funnel-audit | Kit's own heuristic, in the spirit of [RICE] |
+| Outcome guardrail per visitor when the page change alters who converts | funnel-audit | [KTX] (metrics and the randomization unit) |
