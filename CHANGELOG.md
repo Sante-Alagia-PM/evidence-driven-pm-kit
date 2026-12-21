@@ -8,6 +8,10 @@
 - **Routes.** Each finding goes to fix first (measurement), fix (defect or obligation), fix and monitor, test with an outcome guardrail, or validate first, handing off to `evidence-plan`, `experiment-design` and `opportunity-backlog`.
 - **Example and evals.** `examples/democo/funnel-audit.md` audits DemoCo's trial sign-up page. New fixture `evals/funnel-audit-01-quote-form.md` with eight traps, and three triggering prompts (13–15). Not yet run: log the first run in `evals/runs.md`.
 
+## Public beta (21 December 2026)
+
+- The repository is public. `README.md`, `TESTING.md` and the issue templates no longer ask testers to keep it private; issues and comments are public from now on.
+
 ## Unreleased: fixes from the beta test run (17 December 2026)
 
 A test run on two fixtures built with known traps (`evals/`) found four gaps. Formulas were checked numerically: rate/mix decomposition sums exactly to the total change; Lehr's rule underestimates the exact two-proportion sample by 0.4–0.8% for small effects and by about 7% for a +20% relative effect, which the existing "confirm with a calculator" note covers.
@@ -59,7 +63,7 @@ An external review of the beta found method errors in the skills and the worked 
 - "Activation and paid percentages don't reconcile" in DemoCo: they do, with 3% conversion for non-activated trials in both arms.
 - Helper scripts (`power_check.py` and others): out of scope for a skill kit.
 
-### Deferred to before the public launch
+### Deferred (still open)
 
 - I06 (SRM threshold and reporting, clustered inference), I07, I08, I12, I13 and the minor schema items.
 - A benchmark comparing Claude without the kit, Claude with a structured prompt and Claude with the kit, on the same fixtures.

@@ -4,7 +4,7 @@ labels: ["feedback"]
 body:
   - type: markdown
     attributes:
-      value: "**Private beta.** This repository becomes public at launch (January 2027). Everything you write here, comments included, will then be visible to everyone: anonymize company names, people and numbers."
+      value: "**Public repository.** Everything you write here, comments included, is visible to everyone: anonymize company names, people and numbers."
   - type: dropdown
     id: skill
     attributes:
