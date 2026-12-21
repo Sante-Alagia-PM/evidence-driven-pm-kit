@@ -16,5 +16,8 @@ Run each prompt in a fresh conversation with the whole kit installed and nothing
 | 10 | Write a PRD for the reminder feature. | none (spec writing) |
 | 11 | Summarize this week's sprint status for the team. | none (status update) |
 | 12 | Explain what a p-value is. | none (general question) |
+| 13 | Audit our trial sign-up page, screenshots attached. | `funnel-audit` |
+| 14 | Why is our quote request form converting so badly on mobile? | `funnel-audit` (may check `metric-tree` for the diagnosis) |
+| 15 | Review our product page and checkout for conversion issues. | none (e-commerce, out of scope for `funnel-audit`) |
 
-Two kinds of failure to record: a skill that should have loaded and didn't (under-triggering), and a skill that loaded on prompts 10–12 (over-triggering).
+Two kinds of failure to record: a skill that should have loaded and didn't (under-triggering), and a skill that loaded on prompts 10–12 or 15 (over-triggering).
