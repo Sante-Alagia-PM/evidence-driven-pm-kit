@@ -15,6 +15,7 @@ Most PM tooling produces artifacts: specs, roadmaps, sprint plans. This kit work
 | [`experiment-design`](skills/experiment-design/SKILL.md) | When a controlled test is the right method: check power, set pre-launch gates and a release rule |
 | [`decision-log`](skills/decision-log/SKILL.md) | Record decisions, outcomes (losses and inconclusive results included), learnings and pitfalls so they survive team changes |
 | [`red-team-review`](skills/red-team-review/SKILL.md) | Stress-test a plan from five lenses before it reaches stakeholders |
+| [`funnel-audit`](skills/funnel-audit/SKILL.md) | Audit a lead or sign-up funnel against 48 heuristics, rank problems by where the funnel leaks, and route each to a fix, a test or validation |
 
 ## How they fit together
 
@@ -22,9 +23,9 @@ Most PM tooling produces artifacts: specs, roadmaps, sprint plans. This kit work
                  metric-tree: what "better" means
                               │
 idea ──► opportunity-backlog ──► evidence-plan ──┬──► research, data, prototypes, staged rollout ──┐
-                                                 └──► experiment-design (when an A/B test fits) ────┤
-                                                                                                   ▼
-                                                                   decision-brief ──► decision-log
+              ▲                                  └──► experiment-design (when an A/B test fits) ────┤
+              │                                                                                    ▼
+ funnel-audit: problems found in a funnel                          decision-brief ──► decision-log
                          red-team-review can challenge any step
 ```
 
@@ -40,10 +41,11 @@ Every principle is mapped to a public source in [`docs/references.md`](docs/refe
 
 ## Worked examples
 
-[`examples/democo/`](examples/democo/) follows two decisions at DemoCo, a fictional B2B SaaS for small-business invoicing:
+[`examples/democo/`](examples/democo/) follows three decisions at DemoCo, a fictional B2B SaaS for small-business invoicing:
 
 1. **Retiring a feature**: data, interviews and a usability test, then a staged sunset. No A/B test, because there aren't enough accounts for one.
 2. **Adding an onboarding checklist**: a power check, a controlled experiment, a red-team review and the readout.
+3. **Auditing the trial sign-up page**: a heuristic audit weighted by funnel data. Cheap fixes ship with monitoring, one change becomes a test with an outcome guardrail, one goes to a usability check.
 
 [`examples/fronda/dry-run.md`](examples/fronda/dry-run.md) runs all seven skills on a consumer subscription app (plant care, freemium, Italy and Spain), from metric tree to decision log, and lists the gaps that the run exposed and how they were fixed.
 
