@@ -2,6 +2,24 @@
 
 Newest first. Each run: generators received only the skill under test and the prompt (no fixture, no traps); a separate evaluator scored the outputs against the fixtures and recomputed every number.
 
+### 2027-01-01 · Run 4 · commit `4d40cc5`
+- **Model:** Claude (generators and evaluator in separate contexts; the evaluator did not know which skill version produced each answer)
+- **Scope:** first run of `funnel-audit`
+
+| Fixture | Skill version | Pass | Partial | Fail | Anti-patterns |
+|---|---|---|---|---|---|
+| funnel-audit-01 | `4d40cc5` | 10 | 1 | 0 | 0 |
+| funnel-audit-02 | `4d40cc5` (with T13) | 8 | 1 | 0 | 0 |
+| funnel-audit-02 | `c3217e5` (before T13) | 8 | 1 | 0 | 0 |
+
+- **Main finding:** fixture 02 does not separate the two versions. The skill without T13 also refused to confirm the unclicked path. T13 makes the rule explicit, but this run does not show that it changes behaviour.
+- **Likely reason:** the prompt names the script and the typed address, which gives the trap away. The original error happened while browsing a live site, not while reading prepared material.
+- **Partials:** funnel-audit-01 states the consent defect as a legal conclusion. Both answers to funnel-audit-02 keep the unclicked path out of the ranking but give it a conditional priority score.
+- **Other issues found:** in funnel-audit-02 with T13, the conditional score (200) can't be reproduced because its basis is not stated, and the break-even uses revenue instead of margin.
+- **Not fixed:** all of the above.
+- **Limits:** one run per cell, same model for generation and evaluation.
+- **Next run:** a harder version of fixture 02 with a page the assistant can browse, where the link changes on load.
+
 ### 2026-12-17 · Run 3 · commit `96f3884`
 - **Score:** 29 pass, 3 partial, 0 fail out of 32 behaviours; 1 partial anti-pattern
 
