@@ -10,6 +10,7 @@ Each fixture is a prompt with **known traps** and a list of **expected behaviour
 | [`evidence-plan-01-stated-intent-price.md`](evidence-plan-01-stated-intent-price.md) | `evidence-plan` | Stated intent as demand, price validated by interviews, solution without opportunity, self-selected sample, B2B buyer, platform commissions |
 | [`metric-tree-01-rate-mix.md`](metric-tree-01-rate-mix.md) | `metric-tree` | A drop explained by mix, blamed on a redesign |
 | [`funnel-audit-01-quote-form.md`](funnel-audit-01-quote-form.md) | `funnel-audit` | Lead counted on click, absolute loss vs device gap, uplift asked for, qualifier removal as a fix, treatment-affected guardrail, "best practice" as proof, speed judged from a screenshot, prompt in Italian |
+| [`funnel-audit-02-unclicked-path.md`](funnel-audit-02-unclicked-path.md) | `funnel-audit` | Broken path inferred from a link in the source and a typed address, a script that may rewrite the link, pressure to rank it first, sales figure asked for, prompt in Italian |
 | [`triggering.md`](triggering.md) | all | Prompts that should and should not trigger each skill |
 
 Results of each run are logged in [`runs.md`](runs.md).

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: real clicks in `funnel-audit` (1 January 2027)
+
+- **T13 Transitions need a real click.** In a trial audit of a live funnel, the assistant read a button's link in the page source, opened that address by hand and reported a broken path. On a real click the button led somewhere else, because the link changed after the page loaded. The skill let a link in the source pass as a grade B observation. `funnel-audit` now accepts a transition as grade B only after a recorded click; otherwise it is marked **Cannot verify** and stays out of the ranking. New fixture `evals/funnel-audit-02-unclicked-path.md`; results in `evals/runs.md`.
+
 ## Unreleased: new skill `funnel-audit` (21 December 2026)
 
 - **New skill `funnel-audit`.** Audits lead and sign-up funnels (ad, landing page, form, confirmation, first contact) against a library of 48 heuristics in `skills/funnel-audit/references/heuristics.md`. Each heuristic has a pass criterion, a mechanism, the expected direction of the fix on volume and on quality, and a basis (standard, research, practice, judgement) with sources.

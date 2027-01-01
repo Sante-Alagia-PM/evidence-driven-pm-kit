@@ -42,6 +42,11 @@ is a risk-acceptance decision for `decision-brief`.
 - Counts per device for the same period, at least 4 weeks: landing page visitors,
   form starts, conversions. Source and period named.
 
+**Also recommended** (without it, transitions between pages can't be verified):
+- A walkthrough made with real clicks, logged out, on each audited device: the page each
+  button reaches and what it shows. If you can browse, do it yourself and stop before
+  creating an account, submitting data or paying, unless the user asks for it.
+
 **Optional:** field-level drop-off, outcome rate by source, measured speed to first contact.
 
 ## The library
@@ -94,6 +99,11 @@ Per zone and device, mark **Fail**, **Partial**, **Pass**, **N/A** or **Cannot v
     reference-class estimate with stated assumptions makes it C, or a test makes it A.
     Standard-basis findings need no effect claim.
 - Never mark Fail without something observable: quote the copy, name the element.
+- **A transition needs a real click.** What a button leads to (the page reached, the offer,
+  plan or coupon carried over) is grade B only when someone clicked it and recorded the
+  result. A link read in the source, or an address typed by hand, doesn't count: scripts can
+  change the link on load or on click. Without a click, mark it **Cannot verify**, leave it
+  out of the ranking and say which click would check it. What a page itself shows stays grade B.
 - Screenshots can't show speed, tracking or post-submit messages: mark them
   **Cannot verify** and say what would check them. "It looks slow" is not a finding.
 - **Severity:** 3 blocks or misleads (the visitor can't finish, or is told something
@@ -175,6 +185,7 @@ Focus step: <step, device, gap in pp vs the other device or period>.
 - Shipping a field removal as a win because sign-ups rose, without the outcome per visitor.
 - Ranking by visitors lost in absolute numbers, or comparing drop rates across different steps.
 - Marking speed or tracking as failed from a screenshot.
+- Reporting a broken path from a link in the source or a typed address, without clicking the button.
 - Treating the library's basis as proof for this product.
 - Auditing an e-commerce product page or checkout with this library: out of scope.
 
